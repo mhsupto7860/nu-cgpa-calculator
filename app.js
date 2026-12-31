@@ -274,6 +274,8 @@ $('homeQuickCourses').addEventListener('click',function(){openWorkspace('courses
 $('homeQuickAnalysis').addEventListener('click',function(){openWorkspace('analysis');});
 $('homeQuickScale').addEventListener('click',function(){openWorkspace('gradeGrid');});
 $('navHome').addEventListener('click',function(e){e.preventDefault();goHome();});
+$('homeBrand').addEventListener('click',function(e){e.preventDefault();goHome();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('appDrawer').hidden)closeDrawer();});
 $('menuBtn').addEventListener('click',openDrawer);
 $('drawerShade').addEventListener('click',closeDrawer);
 document.querySelectorAll('[data-destination]').forEach(function(btn){btn.addEventListener('click',function(){var dest=btn.getAttribute('data-destination');if(dest==='home'){goHome();return;}openWorkspace(dest);});});
