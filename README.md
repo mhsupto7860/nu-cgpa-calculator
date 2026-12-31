@@ -8,7 +8,7 @@ A free, responsive and installable National University Honours GPA/CGPA calculat
 - Optional student profile for printable reports
 - Add, edit, duplicate and remove courses
 - Current and previous grade fields for improvement attempts
-- Applies the A- cap when a course previously graded F is improved
+- Keeps a previous valid grade if an improvement attempt is blank or marked absent\n- Applies the A- cap when a course previously graded F is improved
 - Two denominator options because the 2025 regulation's written description and worked example do not agree
 - Previous CGPA weighted by its reported credits
 - Target CGPA planner showing the average GPA needed in future credits
