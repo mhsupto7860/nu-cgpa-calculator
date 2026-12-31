@@ -58,3 +58,14 @@ test('future GPA forecast identifies an impossible target', () => {
   const stats = calc.calculateAll({1:[{credit:4,grade:'B'}],2:[],3:[],4:[]},{},'earned');
   assert.equal(calc.forecast(stats,4,1).status,'impossible');
 });
+
+test('marks convert to the correct NU grade at boundary values', () => {
+  assert.equal(calc.gradeFromMark(80).grade, 'A+');
+  assert.equal(calc.gradeFromMark(79.99).grade, 'A');
+  assert.equal(calc.gradeFromMark(75).grade, 'A');
+  assert.equal(calc.gradeFromMark(40).grade, 'D');
+  assert.equal(calc.gradeFromMark(39.99).grade, 'F');
+  assert.equal(calc.gradeFromMark(100).point, 4);
+  assert.equal(calc.gradeFromMark(-1), null);
+  assert.equal(calc.gradeFromMark(100.01), null);
+});
