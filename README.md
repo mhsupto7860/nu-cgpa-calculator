@@ -50,3 +50,14 @@ Open `index.html` in a modern browser. For install/offline PWA support, serve th
 ## Privacy
 
 Course entries and previous-result inputs are stored only in this browser's local storage. Export a backup before clearing browser data or changing devices.
+
+## Build an Android APK
+
+The repository includes a GitHub Actions workflow at `.github/workflows/build-android.yml`.
+
+1. Push changes to `main`, or open **Actions → Build Android APK → Run workflow**.
+2. Wait for the workflow run to complete successfully.
+3. Open that workflow run and download the **NU-CGPA-Calculator-debug-APK** artifact.
+4. Extract the ZIP and install `app-debug.apk` on an Android device. You may need to allow installation from your browser or file manager.
+
+The generated APK is a debug build for testing and personal installation. A Play Store release needs a separately signed release build and a securely managed signing key. Never commit a keystore or passwords to this repository.
