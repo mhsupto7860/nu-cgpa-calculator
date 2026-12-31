@@ -22,6 +22,15 @@
     var item=GRADES.find(function(x){return x.grade===g;});
     return item?item.point:(g==='AB'?null:null);
   }
+  function gradeFromMark(mark){
+    var value=Number(mark);
+    if(!Number.isFinite(value)||value<0||value>100)return null;
+    var thresholds=[80,75,70,65,60,55,50,45,40];
+    var item=null;
+    for(var i=0;i<thresholds.length;i++){if(value>=thresholds[i]){item=GRADES[i];break;}}
+    if(!item)item=GRADES[9];
+    return {grade:item.grade,point:item.point,range:item.range,mark:value};
+  }
   function effectiveResult(course){
     var current=normaliseGrade(course.grade);
     var previous=normaliseGrade(course.previousGrade);
@@ -101,7 +110,7 @@
     if(needed<=0)return {valid:true,required:0,status:'achieved'};
     return {valid:true,required:needed,status:'possible'};
   }
-  var api={GRADES:GRADES,normaliseGrade:normaliseGrade,gradePoint:gradePoint,effectiveResult:effectiveResult,calculateCourses:calculateCourses,calculateAll:calculateAll,forecast:forecast};
+  var api={GRADES:GRADES,normaliseGrade:normaliseGrade,gradePoint:gradePoint,gradeFromMark:gradeFromMark,effectiveResult:effectiveResult,calculateCourses:calculateCourses,calculateAll:calculateAll,forecast:forecast};
   root.NUCalc=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
