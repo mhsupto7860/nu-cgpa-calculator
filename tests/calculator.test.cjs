@@ -1,0 +1,59 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const calc = require('../calc-core.js');
+
+test('grade point scale matches NU Honours 2025 grades', () => {
+  assert.equal(calc.gradePoint('A+'), 4);
+  assert.equal(calc.gradePoint('A−'), 3.5);
+  assert.equal(calc.gradePoint('D'), 2);
+  assert.equal(calc.gradePoint('F'), 0);
+});
+
+test('2025 regulation example exposes both denominator interpretations', () => {
+  const courses = [
+    {credit:4, grade:'A-'},
+    {credit:4, grade:'B+'},
+    {credit:4, grade:'B'},
+    {credit:4, grade:'F'}
+  ];
+  const earned = calc.calculateCourses(courses, 'earned');
+  const attempted = calc.calculateCourses(courses, 'attempted');
+  assert.equal(earned.points, 39);
+  assert.equal(earned.earnedCredits, 12);
+  assert.equal(earned.gpa, 3.25);
+  assert.equal(attempted.attemptedCredits, 16);
+  assert.equal(attempted.gpa, 39/16);
+  assert.equal(attempted.failed, 1);
+});
+
+test('AB and incomplete courses are not treated as passing grades', () => {
+  const result = calc.calculateCourses([
+    {credit:3, grade:'AB'},
+    {credit:4, grade:''},
+    {credit:4, grade:'D'}
+  ], 'attempted');
+  assert.equal(result.absent, 1);
+  assert.equal(result.incomplete, 1);
+  assert.equal(result.passed, 1);
+  assert.equal(result.gpa, 8/11);
+});
+
+test('improvement keeps the higher grade and caps an improved F at A-', () => {
+  assert.equal(calc.effectiveResult({previousGrade:'C+',grade:'B'}).grade,'B');
+  const capped = calc.effectiveResult({previousGrade:'F',grade:'A+'});
+  assert.equal(capped.grade,'A-');
+  assert.equal(capped.point,3.5);
+  assert.equal(capped.capped,true);
+});
+
+test('CGPA includes previous CGPA weighted by its credits', () => {
+  const stats = calc.calculateAll({1:[{credit:4,grade:'A'}],2:[],3:[],4:[]},{cgpa:'3',credits:'12'},'earned');
+  assert.equal(stats.points,45);
+  assert.equal(stats.denominator,16);
+  assert.equal(stats.cgpa,45/16);
+});
+
+test('future GPA forecast identifies an impossible target', () => {
+  const stats = calc.calculateAll({1:[{credit:4,grade:'B'}],2:[],3:[],4:[]},{},'earned');
+  assert.equal(calc.forecast(stats,4,1).status,'impossible');
+});
