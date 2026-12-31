@@ -36,7 +36,10 @@
     var previous=normaliseGrade(course.previousGrade);
     var currentPoint=gradePoint(current);
     var previousPoint=gradePoint(previous);
-    if(currentPoint===null)return {grade:current,point:null,capped:false};
+    if(currentPoint===null){
+      if(previousPoint!==null)return {grade:previous,point:previousPoint,capped:false,retainedPrevious:true,absentAttempt:current==='AB'};
+      return {grade:current,point:null,capped:false};
+    }
     if(previousPoint===null)return {grade:current,point:currentPoint,capped:false};
     var result=currentPoint>=previousPoint?current:previous;
     var capped=false;
