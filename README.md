@@ -16,6 +16,7 @@ A free, responsive and installable National University Honours GPA/CGPA calculat
 - Print-friendly report
 - Bengali/English language and dark/light themes
 - Offline PWA caching and Android APK builds
+- Quick marks-to-grade converter with grading-boundary checks
 - Automated calculation tests
 
 ## Calculation note
