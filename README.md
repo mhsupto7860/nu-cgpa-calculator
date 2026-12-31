@@ -1,67 +1,48 @@
 # NU CGPA Calculator
 
-A free, mobile-friendly NU Honours GPA and CGPA calculator. Built with plain HTML, CSS and JavaScript; no server or paid service is required.
+A free, responsive and installable National University Honours GPA/CGPA calculator. It works offline after the first successful load and stores student data locally in the browser.
 
 ## Features
 
-- Four academic-year tabs (1st–4th year)
-- Add courses, credits and letter grades
-- Automatically calculates each year's GPA and the cumulative CGPA
-- Optional previous CGPA + completed credits input
-- Bengali and English interface
-- Saves data in the current browser using local storage
-- Export a JSON backup
-- Installable PWA with offline cache support
+- Four-year dashboard with year-wise GPA and credit summaries
+- Optional student profile for printable reports
+- Add, edit, duplicate and remove courses
+- Current and previous grade fields for improvement attempts
+- Applies the A- cap when a course previously graded F is improved
+- Two denominator options because the 2025 regulation's written description and worked example do not agree
+- Previous CGPA weighted by its reported credits
+- Target CGPA planner showing the average GPA needed in future credits
+- JSON backup import/export and CSV course export
+- Print-friendly report
+- Bengali/English language and dark/light themes
+- Offline PWA caching and Android APK builds
+- Automated calculation tests
 
-## Calculation basis
+## Calculation note
 
-The grade points follow the National University Bachelor Degree (Honours) Revised Regulation 2025:
+The official [NU Bachelor Degree (Honours) Revised Regulation 2025](https://sbgcp.edu.bd/wp-content/uploads/2026/04/%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A7%9F-%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%9F%E0%A7%87%E0%A6%B0-%E0%A6%85%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A7%87%E0%A6%B0-%E0%A6%B0%E0%A7%87%E0%A6%97%E0%A7%81%E0%A6%B2%E0%A7%87%E0%A6%B6%E0%A6%A8-%E0%A7%A8%E0%A০%E0%A৫.pdf) defines the GPA denominator as earned credits, but its worked example shows 39 ÷ 16 = 2.44 while also listing 12 earned credits. The app therefore provides two methods:
 
-| Marks | Grade | Grade point |
-|---|---:|---:|
-| 80% or above | A+ | 4.00 |
-| 75% to <80% | A | 3.75 |
-| 70% to <75% | A- | 3.50 |
-| 65% to <70% | B+ | 3.25 |
-| 60% to <65% | B | 3.00 |
-| 55% to <60% | B- | 2.75 |
-| 50% to <55% | C+ | 2.50 |
-| 45% to <50% | C | 2.25 |
-| 40% to <45% | D | 2.00 |
-| Below 40% | F | 0.00 |
+- **Total course credits (include F):** follows the worked example's denominator.
+- **Earned credits only (exclude F):** follows the written earned-credit definition.
 
-For each passed course, earned points = grade point × course credits. GPA = total earned points for the year ÷ earned credits for that year. CGPA uses the total earned points and earned credits across all years. F-grade courses do not add earned credits.
+For the example in the regulation, these produce 2.44 and 3.25 respectively. Compare the chosen method with your official NU grade sheet/result.
 
-Regulation reference: [Bachelor Degree (Honours) Revised Regulation 2025](https://sbgcp.edu.bd/wp-content/uploads/2026/04/%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A6%AF%E0%A6%BC-%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B0-%E0%A6%85%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A7%87%E0%A6%Bর-%E0%A6%B0%E0%A7%87%E0%A6%97%E0%A7%81%E0%A6%B2%E0%A7%87%E0%A6%B6%E0%A6%A8-%E0%A7%A8%E0%A০%E0%A৫.pdf)
-
-> This is an unofficial estimate tool. Always follow the result and rules on your official NU grade card. Some batches/programmes may be governed by a different regulation.
+Grade points: A+ 4.00, A 3.75, A- 3.50, B+ 3.25, B 3.00, B- 2.75, C+ 2.50, C 2.25, D 2.00, F 0.00. A failed course earns no credit. An F grade must be cleared before an Honours degree can be awarded. When a previous F is improved, this app applies the regulation's A- cap.
 
 ## Run locally
 
-Open `index.html` in a modern browser. For install/offline PWA support, serve the folder over HTTPS (for example with GitHub Pages).
+Open `index.html` in a browser. For service-worker and install support, serve the files over HTTPS.
 
-## Deploy with GitHub Pages
+## Deploy web app
 
-This repository includes an automatic Pages deployment workflow at `.github/workflows/deploy-pages.yml`.
+The GitHub Actions workflow `.github/workflows/deploy-pages.yml` publishes the web app. Set **Settings → Pages → Source** to **GitHub Actions** once. Changes to app files on `main` deploy automatically.
 
-1. Open **Settings → Pages**.
-2. Under **Build and deployment → Source**, select **GitHub Actions**.
-3. Open **Actions → Deploy web app to GitHub Pages** and run it once, or push a change to a web app file on `main`.
-4. After the workflow succeeds, open the Pages URL shown in the deployment.
+## Build Android APK
 
-Future updates to the web app files on `main` deploy automatically.
+The `.github/workflows/build-android.yml` workflow runs calculation tests and builds a debug APK. Open **Actions → Build Android APK**, select a successful run and download the **NU-CGPA-Calculator-debug-APK** artifact. Extract the ZIP and install `app-debug.apk`.
+
+The APK is a debug build for testing/personal installation, not a Play Store-signed release.
 
 ## Privacy
 
-Course entries and previous-result inputs are stored only in this browser's local storage. Export a backup before clearing browser data or changing devices.
-
-## Build an Android APK
-
-The repository includes a GitHub Actions workflow at `.github/workflows/build-android.yml`.
-
-1. Push changes to `main`, or open **Actions → Build Android APK → Run workflow**.
-2. Wait for the workflow run to complete successfully.
-3. Open that workflow run and download the **NU-CGPA-Calculator-debug-APK** artifact.
-4. Extract the ZIP and install `app-debug.apk` on an Android device. You may need to allow installation from your browser or file manager.
-
-The generated APK is a debug build for testing and personal installation. A Play Store release needs a separately signed release build and a securely managed signing key. Never commit a keystore or passwords to this repository.
+Student profile, grades and backups remain in the device's local browser storage. No student data is sent to a server. Export a JSON backup before clearing browser data or changing devices.

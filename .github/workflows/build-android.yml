@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "styles.css"
+      - "calc-core.js"
+      - "app.js"
+      - "tests/**"
       - "manifest.webmanifest"
       - "sw.js"
       - "icon.svg"
@@ -19,7 +23,7 @@ permissions:
 
 jobs:
   build:
-    name: Build installable debug APK
+    name: Test and build installable debug APK
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -38,6 +42,9 @@ jobs:
 
       - name: Install Capacitor dependencies
         run: npm install --no-audit --no-fund
+
+      - name: Run calculator tests
+        run: npm test
 
       - name: Prepare web app
         run: npm run build

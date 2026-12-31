@@ -1,10 +1,11 @@
 {
   "name": "nu-cgpa-calculator",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Mobile-friendly National University Honours GPA and CGPA calculator",
+  "description": "Offline-first NU Honours GPA and CGPA planner",
   "scripts": {
-    "build": "node scripts/copy-web.js"
+    "build": "node scripts/copy-web.js",
+    "test": "node --test"
   },
   "dependencies": {
     "@capacitor/android": "6.2.1",
