@@ -16,6 +16,7 @@ A free, responsive and installable GPA/CGPA planner for students of Bangladesh's
 - Improvement tracking, previous-grade retention and the app's F-to-A- improvement cap rule.
 - CGPA calculation with earlier results and their reported credits.
 - Target CGPA planner for future credits.
+- NU subject selector covering common BA, BSS, BBA and BSc honours disciplines, with a custom-subject option.
 - Marks-to-grade converter with boundary validation.
 - Bengali and English interface; dark and light themes.
 - Offline-first Progressive Web App (PWA) and local browser storage.
@@ -62,7 +63,7 @@ The 2025 Honours regulation appears ambiguous: its written definition refers to 
 
 For the cited example, the two interpretations produce 2.44 and 3.25. The chosen method can change the displayed GPA/CGPA. Compare the result with your official NU grade sheet and applicable department guidance.
 
-The app retains a previous valid grade when an improvement attempt is blank or marked absent. For a previously failed course, it applies an A- upper cap to an improved result. Verify how the current regulation applies to your individual case.
+The subject selector is a convenience list, not a guarantee that every subject is offered at every college; a custom-subject option is available. Courses and credits are entered by the student rather than fetched from an official subject-wise catalogue. The app retains a previous valid grade when an improvement attempt is blank or marked absent. For a previously failed course, it applies an A- upper cap to an improved result. Verify how the current regulation applies to your individual case.
 
 **Reference:** [Bachelor Degree (Honours) Revised Regulation 2025 — PDF copy](https://sbgcp.edu.bd/wp-content/uploads/2026/04/%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A7%9F-%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A7%9F%E0%A7%87%E0%A6%B0-%E0%A6%85%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%B8%E0%A7%87%E0%A6%B0-%E0%A6%B0%E0%A7%87%E0%A6%97%E0%A7%81%E0%A6%B2%E0%A7%87%E0%A6%B6%E0%A6%A8-%E0%A6%B8%E0%A6%82%E0%A6%B6%E0%A7%8B%E0%A6%A7%E0%A6%BF%E0%A6%A4-%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A5.pdf)
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101b2b">
+  <meta name="theme-color" content="#1769bd">
   <meta name="color-scheme" content="dark light">
   <meta name="application-name" content="NU CGPA Calculator">
   <meta property="og:type" content="website">
@@ -40,14 +40,14 @@
     <form class="quick-form" id="homeForm">
       <div class="quick-field">
         <label for="homeSubject" id="homeSubjectLabel">বিষয় / বিভাগ</label>
-        <input id="homeSubject" name="subject" type="text" maxlength="80" list="subjectSuggestions" autocomplete="off" placeholder="যেমন: Accounting">
-        <datalist id="subjectSuggestions">
-          <option value="Accounting"></option><option value="Management"></option><option value="Marketing"></option>
-          <option value="Finance and Banking"></option><option value="Economics"></option><option value="English"></option>
-          <option value="Bangla"></option><option value="Political Science"></option><option value="Sociology"></option>
-          <option value="History"></option><option value="Islamic History and Culture"></option><option value="Mathematics"></option>
-          <option value="Physics"></option><option value="Chemistry"></option><option value="Botany"></option><option value="Zoology"></option>
-        </datalist>
+        <select id="homeSubject" name="subject" required aria-describedby="subjectHelp">
+          <option value="" selected disabled>বিষয় নির্বাচন করো</option>
+        </select>
+        <div class="subject-help" id="subjectHelp">বিষয় তালিকায় না থাকলে “অন্যান্য” নির্বাচন করে লিখতে পারো।</div>
+        <div class="quick-field custom-subject" id="customSubjectWrap" hidden>
+          <label for="homeSubjectCustom" id="customSubjectLabel">নিজের বিষয়ের নাম</label>
+          <input id="homeSubjectCustom" type="text" maxlength="80" autocomplete="off" placeholder="বিষয়ের নাম লিখো">
+        </div>
       </div>
       <div class="quick-field">
         <label for="homeYear" id="homeYearLabel">শিক্ষাবর্ষ</label>

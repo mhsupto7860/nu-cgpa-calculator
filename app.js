@@ -6,6 +6,31 @@ var KEY='nu-cgpa-calculator-v1';
 var state={lang:'bn',theme:'light',year:1,method:'attempted',priorCgpa:'',priorCredits:'',targetCgpa:'3.50',futureCredits:'24',profile:{},courses:{1:[],2:[],3:[],4:[]}};
 var $=function(id){return document.getElementById(id);};
 var toastTimer=null;
+var SUBJECT_GROUPS=[
+ {key:'ba',bn:'কলা ও মানবিক (BA)',en:'Arts & Humanities (BA)',items:[
+  ['Bangla','বাংলা','Bangla'],['English','ইংরেজি','English'],['Arabic','আরবি','Arabic'],['Sanskrit','সংস্কৃত','Sanskrit'],
+  ['History','ইতিহাস','History'],['Philosophy','দর্শন','Philosophy'],['Islamic Studies','ইসলামি শিক্ষা','Islamic Studies'],
+  ['Islamic History and Culture','ইসলামের ইতিহাস ও সংস্কৃতি','Islamic History and Culture'],
+  ['Library and Information Science','লাইব্রেরি ও তথ্যবিজ্ঞান','Library and Information Science'],
+  ['Music','সংগীত','Music'],['Sports','বি-স্পোর্টস','B-Sports']
+ ]},
+ {key:'bss',bn:'সামাজিক বিজ্ঞান (BSS)',en:'Social Sciences (BSS)',items:[
+  ['Economics','অর্থনীতি','Economics'],['Political Science','রাষ্ট্রবিজ্ঞান','Political Science'],
+  ['Social Work','সমাজকর্ম','Social Work'],['Sociology','সমাজবিজ্ঞান','Sociology'],['Anthropology','নৃবিজ্ঞান','Anthropology']
+ ]},
+ {key:'bba',bn:'ব্যবসায় শিক্ষা (BBA)',en:'Business Studies (BBA)',items:[
+  ['Management','ব্যবস্থাপনা','Management'],['Finance and Banking','ফিন্যান্স এন্ড ব্যাংকিং','Finance and Banking'],
+  ['Marketing','মার্কেটিং','Marketing'],['Accounting','হিসাববিজ্ঞান','Accounting']
+ ]},
+ {key:'bsc',bn:'বিজ্ঞান (BSc)',en:'Science (BSc)',items:[
+  ['Physics','পদার্থবিজ্ঞান','Physics'],['Chemistry','রসায়ন','Chemistry'],
+  ['Biochemistry and Molecular Biology','প্রাণরসায়ন ও আণবিক জীববিজ্ঞান','Biochemistry and Molecular Biology'],
+  ['Botany','উদ্ভিদবিজ্ঞান','Botany'],['Zoology','প্রাণিবিজ্ঞান','Zoology'],
+  ['Geography and Environment','ভূগোল ও পরিবেশ','Geography and Environment'],['Soil Science','মৃত্তিকাবিজ্ঞান','Soil Science'],
+  ['Psychology','মনোবিজ্ঞান','Psychology'],['Home Economics','গার্হস্থ্য অর্থনীতি','Home Economics'],
+  ['Statistics','পরিসংখ্যান','Statistics'],['Mathematics','গণিত','Mathematics'],['Environmental Science','পরিবেশ বিজ্ঞান','Environmental Science']
+ ]}
+];
 var TXT={
 bn:{
  subtitle:'জাতীয় বিশ্ববিদ্যালয় • অনার্স',heroEyebrow:'তোমার একাডেমিক অগ্রগতি',heroTitle:'ফলাফল হিসাব করো, লক্ষ্য ঠিক করো।',heroText:'চার বছরের কোর্স, GPA ও CGPA এক জায়গায় গুছিয়ে রাখো।',offline:'অফলাইনেও ব্যবহারযোগ্য',private:'ডেটা এই ডিভাইসেই থাকে',cgpa:'বর্তমান CGPA (আনুমানিক)',basis:'নির্বাচিত হিসাব পদ্ধতি',statusReady:'হিসাব প্রস্তুত',statusF:'F গ্রেড আছে—অনার্স ডিগ্রির জন্য সব কোর্সে পাস করতে হবে।',statusIncomplete:'কিছু কোর্সের তথ্য অসম্পূর্ণ।',statusMin:'ন্যূনতম ২.০০ CGPA লক্ষ্য রাখো।',statusDist:'৩.৭৫ বা বেশি: Distinction সীমা।',statusGood:'হিসাব সম্পন্ন—অফিসিয়াল গ্রেডশিটের সঙ্গে মিলিয়ে নাও।',earned:'অর্জিত ক্রেডিট',points:'মোট অর্জিত পয়েন্ট',passed:'পাস করা কোর্স',failed:'F গ্রেড',profileEyebrow:'নিজের তথ্য',profileTitle:'শিক্ষার্থী প্রোফাইল',profileHint:'ঐচ্ছিক—রিপোর্টে পরিচিতি দেখানোর জন্য।',optional:'ঐচ্ছিক',name:'নাম',subject:'বিষয় / বিভাগ',college:'কলেজ',session:'শিক্ষাবর্ষ / সেশন',roll:'রোল',reg:'রেজিস্ট্রেশন',yearEyebrow:'চার বছরের অগ্রগতি',yearTitle:'বর্ষভিত্তিক GPA',yearHint:'যে বর্ষে কোর্স যোগ করা হয়েছে, সেটির সারাংশ এখানে দেখাবে।',courseEyebrow:'কোর্স ম্যানেজমেন্ট',courses:'কোর্স ও গ্রেড',coursesHint:'কোর্সের নাম, ক্রেডিট এবং গ্রেড যোগ করো।',yearNames:['১ম বর্ষ','২য় বর্ষ','৩য় বর্ষ','৪র্থ বর্ষ'],courseCount:'টি কোর্স',activeHint:'কোর্সগুলো সম্পাদনা, কপি বা মুছে ফেলতে পারো।',add:'＋ কোর্স যোগ',courseName:'কোর্সের নাম / কোড',credit:'ক্রেডিট',currentGrade:'প্রাপ্ত গ্রেড',previousGrade:'আগের গ্রেড (ইমপ্রুভমেন্ট)',none:'নির্বাচন করো',remove:'মুছুন',duplicate:'কপি',pointsEarned:'অর্জিত পয়েন্ট',previousRetained:'উন্নতির পরীক্ষায় অনুপস্থিত—আগের গ্রেড বহাল',notCounted:'ক্রেডিট যোগ হয়নি',capped:'F থেকে উন্নীত—সর্বোচ্চ A- সীমা',empty:'এই বর্ষে এখনো কোনো কোর্স নেই। “কোর্স যোগ” চাপ দিয়ে শুরু করো।',yearGpa:'বর্ষের GPA',yearCredits:'অর্জিত ক্রেডিট',yearFails:'F গ্রেড',absent:'অনুপস্থিত',incomplete:'অসম্পূর্ণ',exportJson:'↓ Backup Export',importJson:'↑ Backup Import',exportCsv:'▦ CSV Export',print:'⎙ Print Report',analysisEyebrow:'হিসাবের সেটিংস',analysisTitle:'CGPA বিশ্লেষণ',analysisHint:'হিসাবের পদ্ধতি এবং সম্ভাব্য লক্ষ্য দেখো।',methodTitle:'F গ্রেডের ক্রেডিট কীভাবে ধরবে?',methodHint:'২০২৫ রেগুলেশনের বর্ণনা ও উদাহরণে denominator নিয়ে অসঙ্গতি আছে।',attempted:'কোর্সের মোট ক্রেডিট (F-সহ)',earnedMethod:'শুধু অর্জিত ক্রেডিট (F বাদ)',methodNote:'নথির GPA ব্যাখ্যায় অর্জিত ক্রেডিট বলা হয়েছে, কিন্তু উদাহরণে ৩৯ ÷ ১৬ = ২.৪৪ দেখানো হয়েছে; সেখানে ১২ অর্জিত ক্রেডিটও লেখা। তাই দুই পদ্ধতিই রাখা হয়েছে। নিজের NU গ্রেডশিটের সঙ্গে মিলিয়ে পদ্ধতি বেছে নাও।',previous:'আগের ফলাফল',previousHint:'আগের বর্ষগুলো এই অ্যাপে না থাকলে গ্রেডশিটের CGPA ও অন্তর্ভুক্ত ক্রেডিট যোগ করো।',priorCgpa:'আগের CGPA',priorCredits:'ওই CGPA-তে অন্তর্ভুক্ত ক্রেডিট',forecast:'লক্ষ্য CGPA পরিকল্পনা',forecastHint:'আগামী কোর্সগুলোতে গড়ে কত GPA দরকার তা হিসাব করো।',target:'লক্ষ্য CGPA',future:'ভবিষ্যতে অর্জনযোগ্য ক্রেডিট',required:'প্রয়োজনীয় গড় GPA',forecastInvalid:'আগের ফলাফল ও বর্তমান ক্রেডিট যোগ করলে লক্ষ্য হিসাব করা যাবে।',forecastImpossible:'এই ক্রেডিটে লক্ষ্য অর্জন করতে ৪.০০-এর বেশি GPA লাগবে।',forecastAchieved:'বর্তমান ফলাফলেই লক্ষ্য পূরণ হয়েছে।',forecastPossible:'নির্ধারিত ভবিষ্যৎ ক্রেডিটে এই গড় GPA পেলে লক্ষ্য পূরণ হবে।',converterTitle:'নম্বর থেকে গ্রেড বের করো',converterHint:'০–১০০ শতাংশ নম্বর দিলে গ্রেড ও পয়েন্ট দেখাবে।',markInput:'প্রাপ্ত নম্বর (%)',markResult:'সম্ভাব্য গ্রেড',markInvalid:'০ থেকে ১০০-এর মধ্যে নম্বর দাও।',markEmpty:'নম্বর লিখলে গ্রেড দেখাবে।',gradeEyebrow:'রেফারেন্স',scale:'গ্রেড ও পয়েন্ট স্কেল',scaleHint:'জাতীয় বিশ্ববিদ্যালয়ের ২০২৫ সংশোধিত রেগুলেশনের গ্রেডিং টেবিল।',marks:'নম্বর',grade:'গ্রেড',point:'পয়েন্ট',source:'উৎস: NU Bachelor Degree (Honours) Revised Regulation 2025, ধারা ১১–১৩। নথির GPA উদাহরণে denominator নিয়ে অসঙ্গতি থাকায় দুই হিসাব পদ্ধতি দেওয়া হয়েছে। অফিসিয়াল গ্রেডশিটই চূড়ান্ত।',clearYear:'এই বর্ষের কোর্স মুছো',clearAll:'সব ডেটা Reset',privacy:'তোমার ফলাফল এই ডিভাইসের ব্রাউজারেই থাকে। কোনো সার্ভারে পাঠানো হয় না।',methodLabelAttempted:'মোট কোর্স ক্রেডিট ধরে',methodLabelEarned:'অর্জিত ক্রেডিট ধরে',invalidPrior:'আগের CGPA ও ক্রেডিট—দুটিই সঠিকভাবে পূরণ করো।',invalidCourse:'ক্রেডিট ০-এর বেশি ও সর্বোচ্চ ১০ হতে হবে।',confirmRemove:'এই কোর্সটি মুছে ফেলবে?',confirmYear:'এই বর্ষের সব কোর্স মুছে ফেলবে?',confirmAll:'সব কোর্স, প্রোফাইল ও সংরক্ষিত হিসাব মুছে ফেলবে?',removed:'কোর্স মুছে ফেলা হয়েছে।',saved:'ডেটা সংরক্ষিত হয়েছে।',exported:'Backup ফাইল তৈরি হয়েছে।',csvDone:'CSV ফাইল তৈরি হয়েছে।',importDone:'Backup সফলভাবে Import হয়েছে।',importError:'এই Backup ফাইলটি সঠিক নয় বা পড়া যাচ্ছে না।',noGrades:'সব কোর্সে গ্রেড যোগ করা হয়নি।',profileReport:'শিক্ষার্থী',overall:'সামগ্রিক',year:'বর্ষ',coursesShort:'কোর্স',failedWarn:'F থাকলে সব কোর্সে উত্তীর্ণ না হওয়া পর্যন্ত অনার্স ডিগ্রি পাওয়া যায় না।',noData:'এখনো হিসাবের জন্য যথেষ্ট তথ্য নেই।',lang:'EN'
@@ -47,9 +72,12 @@ function renderStaticText(){
  setText('landingKicker',t('subtitle'));
  setText('landingTitle',state.lang==='bn'?'তোমার CGPA, এক জায়গায়':'Your CGPA, all in one place');
  setText('landingDescription',state.lang==='bn'?'বিষয় ও বর্ষ বেছে নাও। তারপর কোর্সের গ্রেড যোগ করে সহজেই GPA হিসাব করো।':'Choose your subject and year, then add course grades to calculate your GPA.');
- setText('homeSubjectLabel',t('subject'));setText('homeYearLabel',state.lang==='bn'?'শিক্ষাবর্ষ':'Academic year');
+ setText('homeSubjectLabel',state.lang==='bn'?'বিষয় নির্বাচন করো':'Select subject');setText('homeYearLabel',state.lang==='bn'?'শিক্ষাবর্ষ':'Academic year');
+ setText('customSubjectLabel',state.lang==='bn'?'নিজের বিষয়ের নাম':'Enter subject name');
+ $('homeSubjectCustom').placeholder=state.lang==='bn'?'বিষয়ের নাম লিখো':'Type your subject';
+ $('subjectHelp').textContent=state.lang==='bn'?'তালিকায় বিষয় না থাকলে “অন্যান্য” নির্বাচন করে লিখতে পারো।':'Choose “Other” and type your subject if it is not listed.';
  setText('homeCheck','CHECK');
- setText('quickHint',state.lang==='bn'?'শুরু করতে বিষয় ও বর্ষ নির্বাচন করো। আগের ফলাফল এই ডিভাইসেই থাকবে।':'Choose a subject and year to get started. Saved results stay on this device.');
+ setText('quickHint',state.lang==='bn'?'বিষয় ও বর্ষ বেছে CHECK চাপো। এরপর নিজের কোর্স, ক্রেডিট ও গ্রেড যোগ করো।':'Choose a subject and year, then add your course names, credits and grades.');
  setText('homeCgpaCaption',state.lang==='bn'?'তোমার সংরক্ষিত CGPA':'Your saved CGPA');
  setText('homeSummaryNote',state.lang==='bn'?'ফলাফল যোগ করলে এখানে দেখাবে':'Your result will appear here');
  setText('quickCoursesText',state.lang==='bn'?'কোর্স ও গ্রেড':'Courses & grades');
@@ -85,8 +113,33 @@ function renderStaticText(){
 }
 function allStats(){return CORE.calculateAll(state.courses,{cgpa:state.priorCgpa,credits:state.priorCredits},state.method);}
 function yearStats(y){return CORE.calculateCourses(state.courses[y],state.method);}
+function renderSubjectOptions(){
+ var select=$('homeSubject');select.innerHTML='';
+ var first=el('option','',state.lang==='bn'?'বিষয় নির্বাচন করো':'Select a subject');
+ first.value='';first.disabled=true;first.selected=true;select.appendChild(first);
+ SUBJECT_GROUPS.forEach(function(group){
+  var optgroup=document.createElement('optgroup');
+  optgroup.label=state.lang==='bn'?group.bn:group.en;
+  group.items.forEach(function(item){
+   var option=el('option','',state.lang==='bn'?item[1]:item[2]);
+   option.value=item[0];optgroup.appendChild(option);
+  });
+  select.appendChild(optgroup);
+ });
+ var other=el('option','',state.lang==='bn'?'অন্যান্য / নিজের বিষয় লিখুন':'Other / enter your subject');
+ other.value='__other';select.appendChild(other);
+}
+function setHomeSubject(value){
+ var known=false;
+ SUBJECT_GROUPS.forEach(function(group){group.items.forEach(function(item){if(item[0]===value)known=true;});});
+ $('homeSubject').value=known?value:(value?'__other':'');
+ $('customSubjectWrap').hidden=known||!value;
+ $('homeSubjectCustom').required=!!value&&!known;
+ $('homeSubjectCustom').value=known?'':(value||'');
+}
 function renderProfile(){
- $('homeSubject').value=state.profile.subject||'';$('homeYear').value=String(state.year);
+ renderSubjectOptions();setHomeSubject(state.profile.subject||'');
+ $('homeYear').value=String(state.year);
  var keys={studentName:'name',studentSubject:'subject',studentCollege:'college',studentSession:'session',studentRoll:'roll',studentReg:'reg'};
  Object.keys(keys).forEach(function(id){$(id).value=state.profile[keys[id]]||'';});
 }
@@ -266,10 +319,33 @@ $('targetCgpa').addEventListener('input',function(){state.targetCgpa=this.value;
 $('markInput').addEventListener('input',renderMarkConverter);
 $('futureCredits').addEventListener('input',function(){state.futureCredits=this.value;save();updateSummary();});
 var profileMap={studentName:'name',studentSubject:'subject',studentCollege:'college',studentSession:'session',studentRoll:'roll',studentReg:'reg'};
-Object.keys(profileMap).forEach(function(id){$(id).addEventListener('input',function(){state.profile[profileMap[id]]=this.value;if(id==='studentSubject')$('homeSubject').value=this.value;save();});});
-$('homeSubject').addEventListener('input',function(){state.profile.subject=this.value;$('studentSubject').value=this.value;save();});
+Object.keys(profileMap).forEach(function(id){$(id).addEventListener('input',function(){
+ state.profile[profileMap[id]]=this.value;
+ if(id==='studentSubject')setHomeSubject(this.value);
+ save();
+});});
+$('homeSubject').addEventListener('change',function(){
+ if(this.value==='__other'){
+  $('customSubjectWrap').hidden=false;$('homeSubjectCustom').required=true;
+  $('homeSubjectCustom').focus();
+ }else{
+  state.profile.subject=this.value;$('studentSubject').value=this.value;
+  $('customSubjectWrap').hidden=true;$('homeSubjectCustom').required=false;$('homeSubjectCustom').value='';
+ }
+ save();
+});
+$('homeSubjectCustom').addEventListener('input',function(){
+ state.profile.subject=this.value.trim();$('studentSubject').value=this.value;save();
+});
 $('homeYear').addEventListener('change',function(){state.year=Number(this.value)||1;save();renderCourses();renderYearOverview();});
-$('homeForm').addEventListener('submit',function(e){e.preventDefault();state.profile.subject=$('homeSubject').value.trim();state.year=Number($('homeYear').value)||1;save();renderAll();openWorkspace('courses');});
+$('homeForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var subject=$('homeSubject').value==='__other'?$('homeSubjectCustom').value.trim():$('homeSubject').value;
+ if(!subject){$('homeSubject').focus();return;}
+ state.profile.subject=subject;$('studentSubject').value=subject;
+ state.year=Number($('homeYear').value)||1;
+ save();renderAll();openWorkspace('courses');
+});
 $('homeQuickCourses').addEventListener('click',function(){openWorkspace('courses');});
 $('homeQuickAnalysis').addEventListener('click',function(){openWorkspace('analysis');});
 $('homeQuickScale').addEventListener('click',function(){openWorkspace('gradeGrid');});

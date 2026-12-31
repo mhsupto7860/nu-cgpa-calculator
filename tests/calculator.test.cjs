@@ -115,3 +115,41 @@ test('forecast returns the precise average needed for a reachable target', () =>
   assert.equal(result.status, 'possible');
   assert.equal(result.required, 3.5);
 });
+
+
+test('home screen uses a real NU subject selector with a custom subject fallback', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+  assert.match(html, /<select id="homeSubject" name="subject" required/);
+  assert.match(html, /<select id="homeYear" name="year"/);
+  assert.match(html, /id="homeSubjectCustom"/);
+  assert.match(app, /function renderSubjectOptions\(\)/);
+  assert.match(app, /value==='__other'/);
+  assert.match(app, /function setHomeSubject\(value\)/);
+});
+
+test('home form requires a subject and opens the selected year course editor', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+  assert.match(html, /<form class="quick-form" id="homeForm">[\s\S]*?<button class="check-button" id="homeCheck" type="submit">/);
+  assert.match(app, /\$\('homeForm'\)\.addEventListener\('submit'/);
+  assert.match(app, /state\.year=Number\(\$\('homeYear'\)\.value\)\|\|1/);
+  assert.match(app, /openWorkspace\('courses'\)/);
+});
+
+test('all literal app element references exist in the home and workspace markup', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(ids).size, ids.length, 'HTML ids must be unique');
+  const known = new Set(ids);
+  const refs = [...app.matchAll(/\$\('([^']+)'\)/g)].map(match => match[1]);
+  const missing = [...new Set(refs.filter(id => !known.has(id)))];
+  assert.deepEqual(missing, [], 'Every literal app.js element reference must exist in index.html');
+});

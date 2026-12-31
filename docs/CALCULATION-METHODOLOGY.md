@@ -46,3 +46,8 @@ The 2025 Honours regulation's prose and worked example appear inconsistent about
 - It does not fetch marks or grades from NU servers.
 - CGPA forecasts assume the supplied future credits are completed and use the selected denominator.
 - Official rounding or special-case processing may differ from this calculator.
+
+
+## Subject selection and course entry
+
+The home screen contains a convenience list of common NU Honours disciplines grouped by BA, BSS, BBA and BSc. Subject availability can vary by college and programme; choose the custom-subject option when needed. The selected subject is saved in the student profile. The app does not currently download or auto-fill an official subject-wise course catalogue, so students enter course names, credits and grades from their own syllabus or grade sheet.
