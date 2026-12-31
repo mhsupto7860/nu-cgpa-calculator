@@ -1,4 +1,4 @@
-const CACHE = "nu-cgpa-v9";
+const CACHE = "nu-cgpa-v10";
 const FILES = ["./", "./index.html", "./styles.css", "./calc-core.js", "./app.js", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));

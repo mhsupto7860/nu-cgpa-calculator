@@ -163,3 +163,28 @@ test('custom subject field stays hidden until the user selects Other', () => {
   assert.match(html, /id="customSubjectWrap" hidden/);
   assert.match(css, /\.custom-subject\[hidden\]\s*\{\s*display:\s*none\s*!important\s*\}/);
 });
+
+
+test('subject options are present in HTML before JavaScript runs', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const select = html.match(/<select id="homeSubject"[\\s\\S]*?<\\/select>/);
+  assert.ok(select, 'subject selector exists');
+  assert.match(select[0], /value="Accounting"/);
+  assert.match(select[0], /value="English"/);
+  assert.match(select[0], /value="Economics"/);
+  assert.match(select[0], /value="Physics"/);
+  assert.match(select[0], /value="__other"/);
+  assert.doesNotMatch(select[0], /<optgroup/);
+});
+
+test('mobile subject picker uses flat native options, not dynamic optgroups', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+  const render = app.slice(app.indexOf('function renderSubjectOptions'), app.indexOf('function setHomeSubject'));
+  assert.doesNotMatch(render, /createElement\('optgroup'\)/);
+  assert.match(render, /select\.options\.length<=1/);
+  assert.match(app, /#homeSubject/);
+});

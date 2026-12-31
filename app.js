@@ -114,28 +114,32 @@ function renderStaticText(){
 function allStats(){return CORE.calculateAll(state.courses,{cgpa:state.priorCgpa,credits:state.priorCredits},state.method);}
 function yearStats(y){return CORE.calculateCourses(state.courses[y],state.method);}
 function renderSubjectOptions(){
- var select=$('homeSubject');select.innerHTML='';
- var first=el('option','',state.lang==='bn'?'বিষয় নির্বাচন করো':'Select a subject');
- first.value='';first.disabled=true;first.selected=true;select.appendChild(first);
- SUBJECT_GROUPS.forEach(function(group){
-  var optgroup=document.createElement('optgroup');
-  optgroup.label=state.lang==='bn'?group.bn:group.en;
-  group.items.forEach(function(item){
-   var option=el('option','',state.lang==='bn'?item[1]:item[2]);
-   option.value=item[0];optgroup.appendChild(option);
+ var select=$('homeSubject'),current=select.value;
+ if(select.options.length<=1){
+  select.innerHTML='';
+  var first=el('option','',state.lang==='bn'?'বিষয় নির্বাচন করো':'Select a subject');
+  first.value='';first.disabled=true;select.appendChild(first);
+  SUBJECT_GROUPS.forEach(function(group){
+   var heading=el('option','',state.lang==='bn'?'— '+group.bn+' —':'— '+group.en+' —');
+   heading.value='';heading.disabled=true;select.appendChild(heading);
+   group.items.forEach(function(item){
+    var option=el('option','',state.lang==='bn'?item[1]+' ('+item[2]+')':item[2]);
+    option.value=item[0];select.appendChild(option);
+   });
   });
-  select.appendChild(optgroup);
- });
- var other=el('option','',state.lang==='bn'?'অন্যান্য / নিজের বিষয় লিখুন':'Other / enter your subject');
- other.value='__other';select.appendChild(other);
+  var other=el('option','',state.lang==='bn'?'অন্যান্য / নিজের বিষয় লিখুন':'Other / enter your subject');
+  other.value='__other';select.appendChild(other);
+ }
+ if(current&&Array.from(select.options).some(function(option){return option.value===current&&!option.disabled;}))select.value=current;
 }
 function setHomeSubject(value){
- var known=false;
- SUBJECT_GROUPS.forEach(function(group){group.items.forEach(function(item){if(item[0]===value)known=true;});});
- $('homeSubject').value=known?value:(value?'__other':'');
- $('customSubjectWrap').hidden=known||!value;
- $('homeSubjectCustom').required=!!value&&!known;
- $('homeSubjectCustom').value=known?'':(value||'');
+ var select=$('homeSubject');
+ var known=Array.from(select.options).some(function(option){return option.value===value&&!option.disabled;});
+ select.value=known?value:(value?'__other':'');
+ var custom=select.value==='__other';
+ $('customSubjectWrap').hidden=!custom;
+ $('homeSubjectCustom').required=custom;
+ $('homeSubjectCustom').value=custom?(value||''):'';
 }
 function renderProfile(){
  renderSubjectOptions();setHomeSubject(state.profile.subject||'');

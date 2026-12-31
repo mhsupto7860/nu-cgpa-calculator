@@ -1,6 +1,6 @@
 {
   "name": "nu-cgpa-calculator",
-  "version": "2.2.2",
+  "version": "2.2.3",
   "private": true,
   "description": "Private, offline-first National University Honours GPA and CGPA planner",
   "scripts": {

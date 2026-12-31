@@ -132,3 +132,6 @@ body[data-theme=dark] .quick-field input,body[data-theme=dark] .quick-field sele
 .custom-subject[hidden]{display:none!important}
 .subject-help{color:#7a8796;font-size:11px;line-height:1.4;padding:0 2px}
 body[data-theme=dark] .subject-help{color:var(--muted)}
+
+/* Native mobile select: keep the full control tappable and visible. */
+#homeSubject{display:block;width:100%;min-height:60px;position:relative;z-index:1;pointer-events:auto;touch-action:manipulation;-webkit-appearance:menulist;appearance:menulist}

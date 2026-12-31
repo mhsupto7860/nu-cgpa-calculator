@@ -40,8 +40,44 @@
     <form class="quick-form" id="homeForm">
       <div class="quick-field">
         <label for="homeSubject" id="homeSubjectLabel">বিষয় / বিভাগ</label>
-        <select id="homeSubject" name="subject" required aria-describedby="subjectHelp">
+        <select id="homeSubject" name="subject" required aria-describedby="subjectHelp" aria-label="Select your subject">
           <option value="" selected disabled>বিষয় নির্বাচন করো</option>
+          <option value="" disabled>— কলা ও মানবিক (BA) —</option>
+          <option value="Bangla">বাংলা (Bangla)</option>
+          <option value="English">ইংরেজি (English)</option>
+          <option value="Arabic">আরবি (Arabic)</option>
+          <option value="Sanskrit">সংস্কৃত (Sanskrit)</option>
+          <option value="History">ইতিহাস (History)</option>
+          <option value="Philosophy">দর্শন (Philosophy)</option>
+          <option value="Islamic Studies">ইসলামি শিক্ষা (Islamic Studies)</option>
+          <option value="Islamic History and Culture">ইসলামের ইতিহাস ও সংস্কৃতি</option>
+          <option value="Library and Information Science">লাইব্রেরি ও তথ্যবিজ্ঞান</option>
+          <option value="Music">সংগীত (Music)</option>
+          <option value="" disabled>— সামাজিক বিজ্ঞান (BSS) —</option>
+          <option value="Economics">অর্থনীতি (Economics)</option>
+          <option value="Political Science">রাষ্ট্রবিজ্ঞান (Political Science)</option>
+          <option value="Social Work">সমাজকর্ম (Social Work)</option>
+          <option value="Sociology">সমাজবিজ্ঞান (Sociology)</option>
+          <option value="Anthropology">নৃবিজ্ঞান (Anthropology)</option>
+          <option value="" disabled>— ব্যবসায় শিক্ষা (BBA) —</option>
+          <option value="Management">ব্যবস্থাপনা (Management)</option>
+          <option value="Finance and Banking">ফিন্যান্স এন্ড ব্যাংকিং (Finance and Banking)</option>
+          <option value="Marketing">মার্কেটিং (Marketing)</option>
+          <option value="Accounting">হিসাববিজ্ঞান (Accounting)</option>
+          <option value="" disabled>— বিজ্ঞান (BSc) —</option>
+          <option value="Physics">পদার্থবিজ্ঞান (Physics)</option>
+          <option value="Chemistry">রসায়ন (Chemistry)</option>
+          <option value="Biochemistry and Molecular Biology">প্রাণরসায়ন ও আণবিক জীববিজ্ঞান</option>
+          <option value="Botany">উদ্ভিদবিজ্ঞান (Botany)</option>
+          <option value="Zoology">প্রাণিবিজ্ঞান (Zoology)</option>
+          <option value="Geography and Environment">ভূগোল ও পরিবেশ</option>
+          <option value="Soil Science">মৃত্তিকাবিজ্ঞান (Soil Science)</option>
+          <option value="Psychology">মনোবিজ্ঞান (Psychology)</option>
+          <option value="Home Economics">গার্হস্থ্য অর্থনীতি (Home Economics)</option>
+          <option value="Statistics">পরিসংখ্যান (Statistics)</option>
+          <option value="Mathematics">গণিত (Mathematics)</option>
+          <option value="Environmental Science">পরিবেশ বিজ্ঞান</option>
+          <option value="__other">অন্যান্য / নিজের বিষয় লিখুন</option>
         </select>
         <div class="subject-help" id="subjectHelp">বিষয় তালিকায় না থাকলে “অন্যান্য” নির্বাচন করে লিখতে পারো।</div>
         <div class="quick-field custom-subject" id="customSubjectWrap" hidden>
