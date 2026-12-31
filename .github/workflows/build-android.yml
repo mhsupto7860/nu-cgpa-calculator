@@ -43,6 +43,9 @@ jobs:
       - name: Install Capacitor dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Check JavaScript syntax
+        run: npm run check
+
       - name: Run calculator tests
         run: npm test
 

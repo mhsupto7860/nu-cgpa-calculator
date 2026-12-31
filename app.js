@@ -105,7 +105,8 @@ function renderCourses(){
   name.addEventListener('input',function(){course.name=name.value;save();});
   fields.appendChild(field('course-name',t('courseName'),name));
   var credit=el('input','');credit.type='number';credit.min='0.5';credit.max='10';credit.step='0.5';credit.inputMode='decimal';credit.value=course.credit;
-  credit.addEventListener('input',function(){course.credit=credit.value;save();updateSummary();});\n  credit.addEventListener('change',function(){renderCourses();renderYearOverview();});
+  credit.addEventListener('input',function(){course.credit=credit.value;save();updateSummary();});
+  credit.addEventListener('change',function(){renderCourses();renderYearOverview();});
   fields.appendChild(field('course-credit',t('credit'),credit));
   var current=makeGradeSelect(course.grade,t('currentGrade'),true);
   current.addEventListener('change',function(){course.grade=current.value;save();renderCourses();renderYearOverview();});
@@ -215,7 +216,8 @@ $('themeBtn').addEventListener('click',function(){state.theme=state.theme==='dar
 $('methodSelect').addEventListener('change',function(){state.method=this.value==='earned'?'earned':'attempted';save();updateSummary();renderYearOverview();renderCourses();});
 $('priorCgpa').addEventListener('input',function(){state.priorCgpa=this.value;save();updateSummary();});
 $('priorCredits').addEventListener('input',function(){state.priorCredits=this.value;save();updateSummary();});
-$('targetCgpa').addEventListener('input',function(){state.targetCgpa=this.value;save();updateSummary();});\n$('markInput').addEventListener('input',renderMarkConverter);
+$('targetCgpa').addEventListener('input',function(){state.targetCgpa=this.value;save();updateSummary();});
+$('markInput').addEventListener('input',renderMarkConverter);
 $('futureCredits').addEventListener('input',function(){state.futureCredits=this.value;save();updateSummary();});
 var profileMap={studentName:'name',studentSubject:'subject',studentCollege:'college',studentSession:'session',studentRoll:'roll',studentReg:'reg'};
 Object.keys(profileMap).forEach(function(id){$(id).addEventListener('input',function(){state.profile[profileMap[id]]=this.value;save();});});

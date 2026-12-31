@@ -4,6 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101b2b">
+  <meta name="color-scheme" content="dark light">
+  <meta name="application-name" content="NU CGPA Calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NU CGPA Calculator">
+  <meta property="og:description" content="A private, offline-first GPA and CGPA planner for National University students.">
+  <meta property="og:url" content="https://mhsupto7860.github.io/nu-cgpa-calculator/">
   <meta name="description" content="জাতীয় বিশ্ববিদ্যালয়ের অনার্স GPA ও CGPA হিসাব, ফলাফল সংরক্ষণ ও লক্ষ্য CGPA পরিকল্পনার ফ্রি টুল।">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -11,6 +17,7 @@
   <title>NU CGPA Calculator</title>
 </head>
 <body data-theme="dark">
+<a class="skip-link" href="#dashboard">Skip to content</a>
 <main class="shell">
   <header class="topbar">
     <a class="brand" href="#home" aria-label="NU CGPA Calculator home">
@@ -32,10 +39,10 @@
     </div>
     <div class="score-card">
       <div class="score-top"><span id="cgpaLabel">বর্তমান CGPA</span><span class="live-dot"></span></div>
-      <div class="score-value" id="cgpaValue">—</div>
+      <div class="score-value" id="cgpaValue" aria-live="polite" aria-atomic="true">—</div>
       <div class="score-bottom"><span id="cgpaBasis">হিসাবের জন্য ফলাফল যোগ করো</span><span>/ 4.00</span></div>
       <div class="score-track"><span id="scoreBar"></span></div>
-      <div class="score-status" id="cgpaStatus">এখনো কোনো ফলাফল যোগ করা হয়নি</div>
+      <div class="score-status" id="cgpaStatus" role="status" aria-live="polite">এখনো কোনো ফলাফল যোগ করা হয়নি</div>
     </div>
   </section>
 

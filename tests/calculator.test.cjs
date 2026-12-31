@@ -84,3 +84,34 @@ test('an absent or pending improvement attempt retains the previous grade', () =
   assert.equal(pending.grade, 'C');
   assert.equal(pending.point, 2.25);
 });
+
+
+test('all grade boundaries map to the correct grade', () => {
+  const cases = [
+    [80, 'A+'], [75, 'A'], [70, 'A-'], [65, 'B+'],
+    [60, 'B'], [55, 'B-'], [50, 'C+'], [45, 'C'], [40, 'D']
+  ];
+  for (const [mark, grade] of cases) {
+    assert.equal(calc.gradeFromMark(mark).grade, grade);
+  }
+  assert.equal(calc.gradeFromMark(39.99).grade, 'F');
+});
+
+test('invalid course credits never enter the GPA denominator', () => {
+  const result = calc.calculateCourses([
+    {credit:0, grade:'A+'},
+    {credit:-1, grade:'B'},
+    {credit:10.5, grade:'A'},
+    {credit:'not-a-number', grade:'C'}
+  ], 'attempted');
+  assert.equal(result.incomplete, 4);
+  assert.equal(result.attemptedCredits, 0);
+  assert.equal(result.gpa, null);
+});
+
+test('forecast returns the precise average needed for a reachable target', () => {
+  const stats = calc.calculateAll({1:[{credit:4,grade:'B'}],2:[],3:[],4:[]},{},'earned');
+  const result = calc.forecast(stats, 3.25, 4);
+  assert.equal(result.status, 'possible');
+  assert.equal(result.required, 3.5);
+});

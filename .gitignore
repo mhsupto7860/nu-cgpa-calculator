@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Generated web / native build output
+dist/
+build/
+android/
+ios/
+www/
+
+# Local tooling and OS files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# Local environment files
+.env
+.env.*
+!.env.example
