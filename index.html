@@ -69,8 +69,8 @@
     footer{text-align:center;color:var(--muted);font-size:11px;padding:14px 5px}
     .empty{color:var(--muted);text-align:center;padding:22px 10px;border:1px dashed #344860;border-radius:14px;font-size:13px}
     .tiny{font-size:11px;color:var(--muted)}
-    @media(max-width:600px){.wrap{padding:15px 12px 34px}.hero{grid-template-columns:1fr}.hero-main{padding:19px}.stats{grid-template-columns:1fr 1fr}.stat{padding:13px}.stat strong{font-size:22px}.card{padding:14px}.course-top{grid-template-columns:1fr 82px 104px 36px;gap:6px}.course-top .name-field{grid-column:auto}.course input,.course select{font-size:13px;padding:9px 7px}.year-btn{font-size:12px}.prior-grid{gap:8px}}
-    @media(max-width:370px){.course-top{grid-template-columns:1fr 74px 94px 32px}.course .remove{width:32px}.course input,.course select{font-size:12px}.year-btn{font-size:11px}}
+    @media(max-width:600px){.wrap{padding:15px 12px 34px}.hero{grid-template-columns:1fr}.hero-main{padding:19px}.stats{grid-template-columns:1fr 1fr}.stat{padding:13px}.stat strong{font-size:22px}.card{padding:14px}.course-top{grid-template-columns:minmax(0,1fr) 86px 36px;gap:8px}.course-top .name-field{grid-column:1/3}.course-top .credit-field{grid-column:1;grid-row:2}.course-top .grade-field{grid-column:2;grid-row:2}.course-top .remove{grid-column:3;grid-row:1}.course input,.course select{font-size:13px;padding:9px 7px}.year-btn{font-size:12px}.prior-grid{gap:8px}}
+    @media(max-width:370px){.course-top{grid-template-columns:minmax(0,1fr) 78px 32px}.course-top .name-field{grid-column:1/3}.course-top .credit-field{grid-column:1;grid-row:2}.course-top .grade-field{grid-column:2;grid-row:2}.course-top .remove{grid-column:3;grid-row:1}.course .remove{width:32px}.course input,.course select{font-size:12px}.year-btn{font-size:11px}}
   </style>
 </head>
 <body>
@@ -201,11 +201,11 @@
       var name=el('input',{type:'text',maxlength:'70',placeholder:state.lang==='bn'?'যেমন: বাংলা / 211001':'e.g. Bangla / 211001','aria-label':t('course')});name.value=c.name||'';
       name.addEventListener('input',function(){c.name=name.value;save();});
       nameBox.appendChild(name);top.appendChild(nameBox);
-      var creditBox=el('div');creditBox.appendChild(el('label',{},t('credit')));
+      var creditBox=el('div',{class:'credit-field'});creditBox.appendChild(el('label',{},t('credit')));
       var credit=el('input',{type:'number',min:'0.5',max:'10',step:'0.5',inputmode:'decimal','aria-label':t('credit')});credit.value=c.credit||'4';
       credit.addEventListener('input',function(){c.credit=credit.value;updateResults();save();});
       creditBox.appendChild(credit);top.appendChild(creditBox);
-      var gradeBox=el('div');gradeBox.appendChild(el('label',{},t('select')));
+      var gradeBox=el('div',{class:'grade-field'});gradeBox.appendChild(el('label',{},t('select')));
       var sel=el('select',{'aria-label':t('select')});sel.appendChild(el('option',{value:''},t('noGrade')));
       grades.forEach(function(g){var op=el('option',{value:g.g},g.g+' • '+fmt(g.p));sel.appendChild(op);});
       sel.value=c.grade||'';sel.addEventListener('change',function(){c.grade=sel.value;renderCourses();updateResults();save();});
