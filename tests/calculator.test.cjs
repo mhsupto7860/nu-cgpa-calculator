@@ -75,6 +75,10 @@ test('an absent or pending improvement attempt retains the previous grade', () =
   assert.equal(absent.grade, 'B');
   assert.equal(absent.point, 3);
   assert.equal(absent.retainedPrevious, true);
+  const aggregate = calc.calculateCourses([{credit:3,previousGrade:'B',grade:'AB'}], 'earned');
+  assert.equal(aggregate.absent, 1);
+  assert.equal(aggregate.passed, 1);
+  assert.equal(aggregate.gpa, 3);
   const pending = calc.effectiveResult({previousGrade:'C',grade:''});
   assert.equal(pending.grade, 'C');
   assert.equal(pending.point, 2.25);
