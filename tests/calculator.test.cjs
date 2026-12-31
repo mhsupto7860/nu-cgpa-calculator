@@ -35,7 +35,8 @@ test('AB and incomplete courses are not treated as passing grades', () => {
   assert.equal(result.absent, 1);
   assert.equal(result.incomplete, 1);
   assert.equal(result.passed, 1);
-  assert.equal(result.gpa, 8/11);
+  assert.equal(result.attemptedCredits, 7);
+  assert.equal(result.gpa, 8/7);
 });
 
 test('improvement keeps the higher grade and caps an improved F at A-', () => {
@@ -48,9 +49,9 @@ test('improvement keeps the higher grade and caps an improved F at A-', () => {
 
 test('CGPA includes previous CGPA weighted by its credits', () => {
   const stats = calc.calculateAll({1:[{credit:4,grade:'A'}],2:[],3:[],4:[]},{cgpa:'3',credits:'12'},'earned');
-  assert.equal(stats.points,45);
+  assert.equal(stats.points,51);
   assert.equal(stats.denominator,16);
-  assert.equal(stats.cgpa,45/16);
+  assert.equal(stats.cgpa,51/16);
 });
 
 test('future GPA forecast identifies an impossible target', () => {
