@@ -127,3 +127,8 @@ body[data-theme=dark] .home-summary,body[data-theme=dark] .quick-tile{background
 body[data-theme=dark] .quick-field label{color:var(--muted)}
 body[data-theme=dark] .quick-field input,body[data-theme=dark] .quick-field select{background:var(--input);border-color:var(--line);color:var(--text)}
 @media print{.topbar.appbar,.landing,.drawer-shade,.app-drawer{display:none!important}#workspace[hidden]{display:block!important}}
+
+/* The quick-field component sets display:grid; explicitly honour the hidden state. */
+.custom-subject[hidden]{display:none!important}
+.subject-help{color:#7a8796;font-size:11px;line-height:1.4;padding:0 2px}
+body[data-theme=dark] .subject-help{color:var(--muted)}

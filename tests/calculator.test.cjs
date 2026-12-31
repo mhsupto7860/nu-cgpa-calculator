@@ -153,3 +153,13 @@ test('all literal app element references exist in the home and workspace markup'
   const missing = [...new Set(refs.filter(id => !known.has(id)))];
   assert.deepEqual(missing, [], 'Every literal app.js element reference must exist in index.html');
 });
+
+
+test('custom subject field stays hidden until the user selects Other', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'styles.css'), 'utf8');
+  assert.match(html, /id="customSubjectWrap" hidden/);
+  assert.match(css, /\.custom-subject\[hidden\]\s*\{\s*display:\s*none\s*!important\s*\}/);
+});
