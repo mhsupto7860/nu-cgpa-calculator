@@ -55,6 +55,7 @@
       if(!Number.isFinite(credit)||credit<=0||credit>10){incomplete++;return;}
       var result=effectiveResult(course);
       if(!result.grade){incomplete++;return;}
+      if(result.absentAttempt)absent++;
       if(result.grade==='AB'){
         absent++;
         attemptedCredits+=credit;
