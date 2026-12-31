@@ -3,7 +3,7 @@
 var CORE=window.NUCalc;
 if(!CORE){document.body.textContent='Calculator engine could not be loaded.';return;}
 var KEY='nu-cgpa-calculator-v1';
-var state={lang:'bn',theme:'dark',year:1,method:'attempted',priorCgpa:'',priorCredits:'',targetCgpa:'3.50',futureCredits:'24',profile:{},courses:{1:[],2:[],3:[],4:[]}};
+var state={lang:'bn',theme:'light',year:1,method:'attempted',priorCgpa:'',priorCredits:'',targetCgpa:'3.50',futureCredits:'24',profile:{},courses:{1:[],2:[],3:[],4:[]}};
 var $=function(id){return document.getElementById(id);};
 var toastTimer=null;
 var TXT={
@@ -43,7 +43,30 @@ function applyTheme(){document.body.setAttribute('data-theme',state.theme);$('th
 function setText(id,value){$(id).textContent=value;}
 function renderStaticText(){
  document.documentElement.lang=state.lang;
- setText('subtitle',t('subtitle'));setText('heroEyebrow',t('heroEyebrow'));setText('heroTitle',t('heroTitle'));setText('heroText',t('heroText'));setText('offlineChip',t('offline'));setText('privateChip',t('private'));
+ setText('subtitle',t('subtitle'));setText('drawerSubtitle',t('subtitle'));
+ setText('landingKicker',t('subtitle'));
+ setText('landingTitle',state.lang==='bn'?'তোমার CGPA, এক জায়গায়':'Your CGPA, all in one place');
+ setText('landingDescription',state.lang==='bn'?'বিষয় ও বর্ষ বেছে নাও। তারপর কোর্সের গ্রেড যোগ করে সহজেই GPA হিসাব করো।':'Choose your subject and year, then add course grades to calculate your GPA.');
+ setText('homeSubjectLabel',t('subject'));setText('homeYearLabel',state.lang==='bn'?'শিক্ষাবর্ষ':'Academic year');
+ setText('homeCheck','CHECK');
+ setText('quickHint',state.lang==='bn'?'শুরু করতে বিষয় ও বর্ষ নির্বাচন করো। আগের ফলাফল এই ডিভাইসেই থাকবে।':'Choose a subject and year to get started. Saved results stay on this device.');
+ setText('homeCgpaCaption',state.lang==='bn'?'তোমার সংরক্ষিত CGPA':'Your saved CGPA');
+ setText('homeSummaryNote',state.lang==='bn'?'ফলাফল যোগ করলে এখানে দেখাবে':'Your result will appear here');
+ setText('quickCoursesText',state.lang==='bn'?'কোর্স ও গ্রেড':'Courses & grades');
+ setText('quickAnalysisText',state.lang==='bn'?'CGPA পরিকল্পনা':'CGPA planner');
+ setText('quickScaleText',state.lang==='bn'?'গ্রেড স্কেল':'Grade scale');
+ setText('homePrivacy',state.lang==='bn'?'🔒 তোমার একাডেমিক তথ্য এই ডিভাইসেই সংরক্ষিত থাকে।':'🔒 Your academic data stays on this device.');
+ setText('navHome',state.lang==='bn'?'⌂ হোম':'⌂ Home');
+ setText('drawerMainLabel',state.lang==='bn'?'মূল মেনু':'MAIN MENU');
+ setText('drawerHome',state.lang==='bn'?'হোম':'Home');
+ setText('drawerCourses',state.lang==='bn'?'কোর্স ও GPA হিসাব':'Courses & GPA');
+ setText('drawerAnalysis',state.lang==='bn'?'CGPA পরিকল্পনা':'CGPA planner');
+ setText('drawerGrades',state.lang==='bn'?'গ্রেড স্কেল':'Grade scale');
+ setText('drawerToolsLabel',state.lang==='bn'?'অন্যান্য সুবিধা':'MORE TOOLS');
+ setText('drawerProfile',t('profileTitle'));
+ setText('drawerBackupText',state.lang==='bn'?'Backup ও Export':'Backup & export');
+ setText('drawerPrintText',state.lang==='bn'?'রিপোর্ট প্রিন্ট':'Print report');
+ setText('drawerFooter',state.lang==='bn'?'ব্যক্তিগত তথ্য শুধু এই ডিভাইসে থাকে':'Your data stays on this device');setText('heroEyebrow',t('heroEyebrow'));setText('heroTitle',t('heroTitle'));setText('heroText',t('heroText'));setText('offlineChip',t('offline'));setText('privateChip',t('private'));
  setText('cgpaLabel',t('cgpa'));setText('earnedLabel',t('earned'));setText('pointsLabel',t('points'));setText('passedLabel',t('passed'));setText('failedLabel',t('failed'));
  setText('profileEyebrow',t('profileEyebrow'));setText('profileTitle',t('profileTitle'));setText('profileHint',t('profileHint'));setText('optionalTag',t('optional'));setText('nameLabel',t('name'));setText('subjectLabel',t('subject'));setText('collegeLabel',t('college'));setText('sessionLabel',t('session'));setText('rollLabel',t('roll'));setText('regLabel',t('reg'));
  setText('yearOverviewEyebrow',t('yearEyebrow'));setText('yearOverviewTitle',t('yearTitle'));setText('yearOverviewHint',t('yearHint'));
@@ -63,6 +86,7 @@ function renderStaticText(){
 function allStats(){return CORE.calculateAll(state.courses,{cgpa:state.priorCgpa,credits:state.priorCredits},state.method);}
 function yearStats(y){return CORE.calculateCourses(state.courses[y],state.method);}
 function renderProfile(){
+ $('homeSubject').value=state.profile.subject||'';$('homeYear').value=String(state.year);
  var keys={studentName:'name',studentSubject:'subject',studentCollege:'college',studentSession:'session',studentRoll:'roll',studentReg:'reg'};
  Object.keys(keys).forEach(function(id){$(id).value=state.profile[keys[id]]||'';});
 }
@@ -145,6 +169,7 @@ function renderMarkConverter(){
 function updateSummary(){
  var stats=allStats(),active=yearStats(state.year);
  setText('cgpaValue',stats.cgpa===null?'—':fmt(stats.cgpa));
+ setText('homeCgpaValue',stats.cgpa===null?'—':fmt(stats.cgpa));
  setText('earnedCredits',fmt0(stats.earnedCredits));setText('totalPoints',fmt(stats.points));setText('passedCourses',fmt0(stats.passed));setText('failedCourses',fmt0(stats.failed));
  var bar=stats.cgpa===null?0:Math.max(0,Math.min(100,stats.cgpa/4*100));$('scoreBar').style.width=bar+'%';
  setText('cgpaBasis',state.method==='earned'?t('methodLabelEarned'):t('methodLabelAttempted'));
@@ -166,6 +191,27 @@ function renderAll(){
  applyTheme();renderStaticText();renderProfile();renderGrades();renderMarkConverter();
  $('priorCgpa').value=state.priorCgpa;$('priorCredits').value=state.priorCredits;$('targetCgpa').value=state.targetCgpa;$('futureCredits').value=state.futureCredits;$('methodSelect').value=state.method;
  renderYearOverview();renderCourses();updateSummary();
+}
+function openDrawer(){
+ var drawer=$('appDrawer'),shade=$('drawerShade');
+ drawer.hidden=false;shade.hidden=false;
+ drawer.setAttribute('aria-hidden','false');$('menuBtn').setAttribute('aria-expanded','true');
+ requestAnimationFrame(function(){drawer.classList.add('open');shade.classList.add('visible');});
+}
+function closeDrawer(){
+ var drawer=$('appDrawer'),shade=$('drawerShade');
+ drawer.classList.remove('open');shade.classList.remove('visible');
+ drawer.setAttribute('aria-hidden','true');$('menuBtn').setAttribute('aria-expanded','false');
+ window.setTimeout(function(){drawer.hidden=true;shade.hidden=true;},180);
+}
+function openWorkspace(target){
+ closeDrawer();$('landing').hidden=true;$('workspace').hidden=false;
+ var elTarget=$(target||'dashboard');
+ if(elTarget)window.setTimeout(function(){elTarget.scrollIntoView({behavior:'smooth',block:'start'});},40);
+}
+function goHome(){
+ closeDrawer();$('workspace').hidden=true;$('landing').hidden=false;
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 function makeDownload(filename,content,mime){
  var blob=new Blob([content],{type:mime}),url=URL.createObjectURL(blob),a=el('a','');
@@ -220,7 +266,20 @@ $('targetCgpa').addEventListener('input',function(){state.targetCgpa=this.value;
 $('markInput').addEventListener('input',renderMarkConverter);
 $('futureCredits').addEventListener('input',function(){state.futureCredits=this.value;save();updateSummary();});
 var profileMap={studentName:'name',studentSubject:'subject',studentCollege:'college',studentSession:'session',studentRoll:'roll',studentReg:'reg'};
-Object.keys(profileMap).forEach(function(id){$(id).addEventListener('input',function(){state.profile[profileMap[id]]=this.value;save();});});
+Object.keys(profileMap).forEach(function(id){$(id).addEventListener('input',function(){state.profile[profileMap[id]]=this.value;if(id==='studentSubject')$('homeSubject').value=this.value;save();});});
+$('homeSubject').addEventListener('input',function(){state.profile.subject=this.value;$('studentSubject').value=this.value;save();});
+$('homeYear').addEventListener('change',function(){state.year=Number(this.value)||1;save();renderCourses();renderYearOverview();});
+$('homeForm').addEventListener('submit',function(e){e.preventDefault();state.profile.subject=$('homeSubject').value.trim();state.year=Number($('homeYear').value)||1;save();renderAll();openWorkspace('courses');});
+$('homeQuickCourses').addEventListener('click',function(){openWorkspace('courses');});
+$('homeQuickAnalysis').addEventListener('click',function(){openWorkspace('analysis');});
+$('homeQuickScale').addEventListener('click',function(){openWorkspace('gradeGrid');});
+$('navHome').addEventListener('click',function(e){e.preventDefault();goHome();});
+$('menuBtn').addEventListener('click',openDrawer);
+$('drawerShade').addEventListener('click',closeDrawer);
+document.querySelectorAll('[data-destination]').forEach(function(btn){btn.addEventListener('click',function(){var dest=btn.getAttribute('data-destination');if(dest==='home'){goHome();return;}openWorkspace(dest);});});
+$('drawerBackup').addEventListener('click',function(){closeDrawer();openWorkspace('courses');$('exportJson').scrollIntoView({behavior:'smooth',block:'center'});});
+$('drawerPrint').addEventListener('click',function(){closeDrawer();openWorkspace('courses');window.setTimeout(function(){$('printButton').click();},250);});
+
 $('exportJson').addEventListener('click',exportJson);$('exportCsv').addEventListener('click',exportCsv);
 $('importButton').addEventListener('click',function(){$('importFile').click();});
 $('importFile').addEventListener('change',function(){if(this.files&&this.files[0])importJsonFile(this.files[0]);this.value='';});

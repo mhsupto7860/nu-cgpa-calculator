@@ -19,17 +19,58 @@
 <body data-theme="dark">
 <a class="skip-link" href="#dashboard">Skip to content</a>
 <main class="shell">
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="NU CGPA Calculator home">
+  <header class="topbar appbar">
+    <button class="menu-button" id="menuBtn" type="button" aria-label="Open menu" aria-controls="appDrawer" aria-expanded="false">☰</button>
+    <a class="appbar-brand" href="#landing" id="homeBrand" aria-label="NU CGPA Calculator home">
       <span class="brand-mark" aria-hidden="true">NU</span>
       <span><strong>NU CGPA Calculator</strong><small id="subtitle">জাতীয় বিশ্ববিদ্যালয় • অনার্স</small></span>
     </a>
     <div class="top-actions">
-      <button class="icon-button" id="themeBtn" type="button" aria-label="Toggle theme" title="Theme">☼</button>
+      <button class="icon-button" id="themeBtn" type="button" aria-label="Toggle theme" title="Theme">☾</button>
       <button class="language-button" id="langBtn" type="button">EN</button>
     </div>
   </header>
 
+  <section class="landing" id="landing" aria-labelledby="landingTitle">
+    <div class="landing-intro">
+      <span class="landing-kicker" id="landingKicker">জাতীয় বিশ্ববিদ্যালয় • অনার্স</span>
+      <h1 id="landingTitle">তোমার CGPA, এক জায়গায়</h1>
+      <p id="landingDescription">বিষয় ও বর্ষ বেছে নাও। তারপর কোর্সের গ্রেড যোগ করে সহজেই GPA হিসাব করো।</p>
+    </div>
+    <form class="quick-form" id="homeForm">
+      <div class="quick-field">
+        <label for="homeSubject" id="homeSubjectLabel">বিষয় / বিভাগ</label>
+        <input id="homeSubject" name="subject" type="text" maxlength="80" list="subjectSuggestions" autocomplete="off" placeholder="যেমন: Accounting">
+        <datalist id="subjectSuggestions">
+          <option value="Accounting"></option><option value="Management"></option><option value="Marketing"></option>
+          <option value="Finance and Banking"></option><option value="Economics"></option><option value="English"></option>
+          <option value="Bangla"></option><option value="Political Science"></option><option value="Sociology"></option>
+          <option value="History"></option><option value="Islamic History and Culture"></option><option value="Mathematics"></option>
+          <option value="Physics"></option><option value="Chemistry"></option><option value="Botany"></option><option value="Zoology"></option>
+        </datalist>
+      </div>
+      <div class="quick-field">
+        <label for="homeYear" id="homeYearLabel">শিক্ষাবর্ষ</label>
+        <select id="homeYear" name="year">
+          <option value="1">১ম বর্ষ</option><option value="2">২য় বর্ষ</option>
+          <option value="3">৩য় বর্ষ</option><option value="4">৪র্থ বর্ষ</option>
+        </select>
+      </div>
+      <button class="check-button" id="homeCheck" type="submit">CHECK</button>
+      <p class="quick-hint" id="quickHint">শুরু করতে বিষয় ও বর্ষ নির্বাচন করো। আগের ফলাফল এই ডিভাইসেই থাকবে।</p>
+    </form>
+    <section class="home-summary" aria-label="Saved CGPA summary">
+      <div><span id="homeCgpaCaption">তোমার সংরক্ষিত CGPA</span><strong id="homeCgpaValue">—</strong></div>
+      <span class="summary-sub" id="homeSummaryNote">ফলাফল যোগ করলে এখানে দেখাবে</span>
+    </section>
+    <div class="quick-actions">
+      <button class="quick-tile" id="homeQuickCourses" type="button"><span class="quick-icon">▤</span><strong id="quickCoursesText">কোর্স ও গ্রেড</strong></button>
+      <button class="quick-tile" id="homeQuickAnalysis" type="button"><span class="quick-icon">↗</span><strong id="quickAnalysisText">CGPA পরিকল্পনা</strong></button>
+      <button class="quick-tile" id="homeQuickScale" type="button"><span class="quick-icon">A+</span><strong id="quickScaleText">গ্রেড স্কেল</strong></button>
+    </div>
+    <p class="home-privacy" id="homePrivacy">🔒 তোমার একাডেমিক তথ্য এই ডিভাইসেই সংরক্ষিত থাকে।</p>
+  </section>
+  <div id="workspace" hidden>
   <section class="hero" id="home">
     <div class="hero-copy">
       <span class="eyebrow" id="heroEyebrow">তোমার একাডেমিক অগ্রগতি</span>
@@ -47,6 +88,7 @@
   </section>
 
   <nav class="section-nav" aria-label="Main navigation">
+    <a href="#landing" id="navHome">⌂ হোম</a>
     <a href="#dashboard" id="navDashboard">ড্যাশবোর্ড</a>
     <a href="#courses" id="navCourses">কোর্স</a>
     <a href="#analysis" id="navAnalysis">বিশ্লেষণ</a>
@@ -153,7 +195,24 @@
     <button class="danger-button outline-danger" id="clearAll" type="button">সব ডেটা Reset</button>
   </section>
   <footer><span id="privacyFooter">তোমার ফলাফল এই ডিভাইসের ব্রাউজারেই থাকে। কোনো সার্ভারে পাঠানো হয় না।</span><span> • </span><a href="https://github.com/mhsupto7860/nu-cgpa-calculator" target="_blank" rel="noopener">Open source</a></footer>
+  </div>
 </main>
+<div class="drawer-shade" id="drawerShade" hidden></div>
+<aside class="app-drawer" id="appDrawer" aria-label="Application menu" aria-hidden="true" hidden>
+  <div class="drawer-brand"><span class="brand-mark">NU</span><div><strong>NU CGPA Calculator</strong><small id="drawerSubtitle">জাতীয় বিশ্ববিদ্যালয় • অনার্স</small></div></div>
+  <div class="drawer-section"><p id="drawerMainLabel">মূল মেনু</p>
+    <button type="button" data-destination="home">⌂ <span id="drawerHome">হোম</span></button>
+    <button type="button" data-destination="courses">▤ <span id="drawerCourses">কোর্স ও GPA হিসাব</span></button>
+    <button type="button" data-destination="analysis">↗ <span id="drawerAnalysis">CGPA পরিকল্পনা</span></button>
+    <button type="button" data-destination="gradeGrid">A+ <span id="drawerGrades">গ্রেড স্কেল</span></button>
+  </div>
+  <div class="drawer-section"><p id="drawerToolsLabel">অন্যান্য সুবিধা</p>
+    <button type="button" data-destination="profileTitle">♙ <span id="drawerProfile">শিক্ষার্থী প্রোফাইল</span></button>
+    <button type="button" id="drawerBackup">⇅ <span id="drawerBackupText">Backup ও Export</span></button>
+    <button type="button" id="drawerPrint">⎙ <span id="drawerPrintText">রিপোর্ট প্রিন্ট</span></button>
+  </div>
+  <div class="drawer-footer" id="drawerFooter">ব্যক্তিগত তথ্য শুধু এই ডিভাইসে থাকে</div>
+</aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="./calc-core.js"></script>
 <script src="./app.js"></script>
