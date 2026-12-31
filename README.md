@@ -42,10 +42,14 @@ Open `index.html` in a modern browser. For install/offline PWA support, serve th
 
 ## Deploy with GitHub Pages
 
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**, then Save.
-4. After deployment, open the Pages URL shown on that settings page.
+This repository includes an automatic Pages deployment workflow at `.github/workflows/deploy-pages.yml`.
+
+1. Open **Settings → Pages**.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. Open **Actions → Deploy web app to GitHub Pages** and run it once, or push a change to a web app file on `main`.
+4. After the workflow succeeds, open the Pages URL shown in the deployment.
+
+Future updates to the web app files on `main` deploy automatically.
 
 ## Privacy
 
