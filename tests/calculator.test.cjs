@@ -66,7 +66,8 @@ test('marks convert to the correct NU grade at boundary values', () => {
   assert.equal(calc.gradeFromMark(40).grade, 'D');
   assert.equal(calc.gradeFromMark(39.99).grade, 'F');
   assert.equal(calc.gradeFromMark(100).point, 4);
-  assert.equal(calc.gradeFromMark(-1), null);\n  assert.equal(calc.gradeFromMark(''), null);
+  assert.equal(calc.gradeFromMark(-1), null);
+  assert.equal(calc.gradeFromMark(''), null);
   assert.equal(calc.gradeFromMark(100.01), null);
 });
 
