@@ -183,8 +183,9 @@ test('mobile subject picker uses flat native options, not dynamic optgroups', ()
   const fs = require('node:fs');
   const path = require('node:path');
   const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'styles.css'), 'utf8');
   const render = app.slice(app.indexOf('function renderSubjectOptions'), app.indexOf('function setHomeSubject'));
   assert.doesNotMatch(render, /createElement\('optgroup'\)/);
   assert.match(render, /select\.options\.length<=1/);
-  assert.match(app, /#homeSubject/);
+  assert.match(css, /#homeSubject\{[^}]*pointer-events:auto/);
 });
