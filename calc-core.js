@@ -23,6 +23,7 @@
     return item?item.point:(g==='AB'?null:null);
   }
   function gradeFromMark(mark){
+    if(mark===null||mark===undefined||String(mark).trim()==='')return null;
     var value=Number(mark);
     if(!Number.isFinite(value)||value<0||value>100)return null;
     var thresholds=[80,75,70,65,60,55,50,45,40];
