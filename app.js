@@ -105,7 +105,7 @@ function renderCourses(){
   name.addEventListener('input',function(){course.name=name.value;save();});
   fields.appendChild(field('course-name',t('courseName'),name));
   var credit=el('input','');credit.type='number';credit.min='0.5';credit.max='10';credit.step='0.5';credit.inputMode='decimal';credit.value=course.credit;
-  credit.addEventListener('input',function(){course.credit=credit.value;save();updateSummary();});
+  credit.addEventListener('input',function(){course.credit=credit.value;save();updateSummary();});\n  credit.addEventListener('change',function(){renderCourses();renderYearOverview();});
   fields.appendChild(field('course-credit',t('credit'),credit));
   var current=makeGradeSelect(course.grade,t('currentGrade'),true);
   current.addEventListener('change',function(){course.grade=current.value;save();renderCourses();renderYearOverview();});
