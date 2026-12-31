@@ -129,6 +129,14 @@
 
   <section class="panel">
     <div class="panel-heading"><div><span class="eyebrow" id="gradeEyebrow">রেফারেন্স</span><h2 id="scaleTitle">গ্রেড ও পয়েন্ট স্কেল</h2><p class="muted" id="scaleHint">জাতীয় বিশ্ববিদ্যালয়ের ২০২৫ সংশোধিত রেগুলেশনের গ্রেডিং টেবিল।</p></div></div>
+    <div class="converter-box">
+      <div class="converter-heading"><div><h3 id="converterTitle">নম্বর থেকে গ্রেড বের করো</h3><p class="muted" id="converterHint">০–১০০ শতাংশ নম্বর দিলে গ্রেড ও পয়েন্ট দেখাবে।</p></div><span class="soft-tag">0–100%</span></div>
+      <div class="converter-grid">
+        <div><label for="markInput" id="markInputLabel">প্রাপ্ত নম্বর (%)</label><input id="markInput" type="number" min="0" max="100" step="0.01" inputmode="decimal" placeholder="যেমন ৭৮.৫০"></div>
+        <div class="converter-output"><span id="markResultLabel">সম্ভাব্য গ্রেড</span><strong id="markGrade">—</strong><small id="markPoint">—</small></div>
+      </div>
+      <p class="converter-message" id="markMessage" role="status">নম্বর লিখলে গ্রেড দেখাবে।</p>
+    </div>
     <div class="grade-grid" id="gradeGrid"></div>
     <p class="source-note" id="sourceNote">উৎস: NU Bachelor Degree (Honours) Revised Regulation 2025, ধারা ১১–১৩। কোনো অসঙ্গতি থাকলে অফিসিয়াল গ্রেডশিটই চূড়ান্ত।</p>
   </section>
