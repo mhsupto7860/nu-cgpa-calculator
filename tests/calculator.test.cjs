@@ -66,6 +66,16 @@ test('marks convert to the correct NU grade at boundary values', () => {
   assert.equal(calc.gradeFromMark(40).grade, 'D');
   assert.equal(calc.gradeFromMark(39.99).grade, 'F');
   assert.equal(calc.gradeFromMark(100).point, 4);
-  assert.equal(calc.gradeFromMark(-1), null);
+  assert.equal(calc.gradeFromMark(-1), null);\n  assert.equal(calc.gradeFromMark(''), null);
   assert.equal(calc.gradeFromMark(100.01), null);
+});
+
+test('an absent or pending improvement attempt retains the previous grade', () => {
+  const absent = calc.effectiveResult({previousGrade:'B',grade:'AB'});
+  assert.equal(absent.grade, 'B');
+  assert.equal(absent.point, 3);
+  assert.equal(absent.retainedPrevious, true);
+  const pending = calc.effectiveResult({previousGrade:'C',grade:''});
+  assert.equal(pending.grade, 'C');
+  assert.equal(pending.point, 2.25);
 });
