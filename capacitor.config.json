@@ -1,0 +1,9 @@
+{
+  "appId": "com.mhsupto7860.nucgpa",
+  "appName": "NU CGPA Calculator",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#0b1220"
+  }
+}
