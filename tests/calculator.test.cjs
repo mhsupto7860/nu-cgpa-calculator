@@ -169,7 +169,9 @@ test('subject options are present in HTML before JavaScript runs', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  const select = html.match(/<select id="homeSubject"[\\s\\S]*?<\\/select>/);
+  const start = html.indexOf('<select id="homeSubject"');
+  const end = html.indexOf('</select>', start);
+  const select = start >= 0 && end >= 0 ? html.slice(start, end + 9) : '';
   assert.ok(select, 'subject selector exists');
   assert.match(select[0], /value="Accounting"/);
   assert.match(select[0], /value="English"/);
