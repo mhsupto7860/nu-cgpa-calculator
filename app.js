@@ -122,7 +122,7 @@ function renderCourses(){
   var result=CORE.effectiveResult(course),creditValue=n(course.credit),hasGrade=!!result.grade,validCredit=creditValue>0&&creditValue<=10;
   var meta=el('div','course-meta');
   var amount=hasGrade&&validCredit&&result.point!==null?fmt(result.point*creditValue):'—';
-  var desc=hasGrade&&result.retainedPrevious?t('previousRetained'):(hasGrade&&result.grade==='AB'?t('absent'):(!hasGrade?t('incomplete'):(result.grade==='F'?t('notCounted'):t('pointsEarned')+': '+amount)));
+  var desc=!validCredit?t('invalidCourse'):(hasGrade&&result.retainedPrevious?t('previousRetained'):(hasGrade&&result.grade==='AB'?t('absent'):(!hasGrade?t('incomplete'):(result.grade==='F'?t('notCounted'):t('pointsEarned')+': '+amount))));
   meta.appendChild(el('span',validCredit?'':'course-warning',desc+(result.capped?' · '+t('capped'):'')));
   meta.appendChild(el('strong',result.grade==='F'||result.grade==='AB'?'course-warning':'',hasGrade?(result.grade==='AB'?'AB':result.grade+' · '+(result.point===null?'—':fmt(result.point))):'—'));
   row.appendChild(meta);
