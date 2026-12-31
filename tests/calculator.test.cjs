@@ -173,12 +173,12 @@ test('subject options are present in HTML before JavaScript runs', () => {
   const end = html.indexOf('</select>', start);
   const select = start >= 0 && end >= 0 ? html.slice(start, end + 9) : '';
   assert.ok(select, 'subject selector exists');
-  assert.match(select[0], /value="Accounting"/);
-  assert.match(select[0], /value="English"/);
-  assert.match(select[0], /value="Economics"/);
-  assert.match(select[0], /value="Physics"/);
-  assert.match(select[0], /value="__other"/);
-  assert.doesNotMatch(select[0], /<optgroup/);
+  assert.match(select, /value="Accounting"/);
+  assert.match(select, /value="English"/);
+  assert.match(select, /value="Economics"/);
+  assert.match(select, /value="Physics"/);
+  assert.match(select, /value="__other"/);
+  assert.doesNotMatch(select, /<optgroup/);
 });
 
 test('mobile subject picker uses flat native options, not dynamic optgroups', () => {
