@@ -1,8 +1,8 @@
 {
   "name": "nu-cgpa-calculator",
-  "version": "2.2.4",
+  "version": "2.3.0",
   "private": true,
-  "description": "Private, offline-first National University Honours GPA and CGPA planner",
+  "description": "Offline-first National University GPA and CGPA planner with syllabus selection and saved result cards",
   "scripts": {
     "check": "node --check app.js && node --check calc-core.js",
     "build": "npm run check && node scripts/copy-web.js",

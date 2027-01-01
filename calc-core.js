@@ -106,6 +106,14 @@
       priorInvalid:priorInvalid,passed:passed,failed:failed,absent:absent,incomplete:incomplete,capped:capped,totalCourses:totalCourses
     };
   }
+  function classifyGpa(value){
+    var score=Number(value);
+    if(!Number.isFinite(score)||score<0||score>4)return null;
+    if(score>=3.00)return {key:'first',label:'1st Class'};
+    if(score>=2.25)return {key:'second',label:'2nd Class'};
+    if(score>=2.00)return {key:'third',label:'3rd Class'};
+    return {key:'below',label:'Below class threshold'};
+  }
   function forecast(stats,target,futureCredits){
     var t=Number(target),fc=Number(futureCredits);
     if(!stats||stats.cgpa===null||!Number.isFinite(t)||t<0||t>4||!Number.isFinite(fc)||fc<=0)
@@ -115,7 +123,7 @@
     if(needed<=0)return {valid:true,required:0,status:'achieved'};
     return {valid:true,required:needed,status:'possible'};
   }
-  var api={GRADES:GRADES,normaliseGrade:normaliseGrade,gradePoint:gradePoint,gradeFromMark:gradeFromMark,effectiveResult:effectiveResult,calculateCourses:calculateCourses,calculateAll:calculateAll,forecast:forecast};
+  var api={GRADES:GRADES,normaliseGrade:normaliseGrade,gradePoint:gradePoint,gradeFromMark:gradeFromMark,effectiveResult:effectiveResult,calculateCourses:calculateCourses,calculateAll:calculateAll,forecast:forecast,classifyGpa:classifyGpa};
   root.NUCalc=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

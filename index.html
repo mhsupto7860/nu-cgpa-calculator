@@ -88,8 +88,9 @@
       <div class="quick-field">
         <label for="homeYear" id="homeYearLabel">শিক্ষাবর্ষ</label>
         <select id="homeYear" name="year">
-          <option value="1">১ম বর্ষ</option><option value="2">২য় বর্ষ</option>
-          <option value="3">৩য় বর্ষ</option><option value="4">৪র্থ বর্ষ</option>
+          <option value="1">১ম বর্ষ GPA</option><option value="2">২য় বর্ষ GPA</option>
+          <option value="3">৩য় বর্ষ GPA</option><option value="4">৪র্থ বর্ষ GPA</option>
+          <option value="final">Honours Final CGPA</option>
         </select>
       </div>
       <button class="check-button" id="homeCheck" type="submit">CHECK</button>
@@ -170,7 +171,14 @@
     </div>
     <div class="course-toolbar">
       <div><h3 id="activeYearTitle">১ম বর্ষের কোর্স</h3><p class="muted" id="activeYearHint">কোর্সগুলো সম্পাদনা করতে পারো।</p></div>
-      <button class="primary-button" id="addCourse" type="button">＋ কোর্স যোগ</button>
+      <div class="course-toolbar-actions">
+        <button class="secondary-button calculate-button" id="calculateResultBtn" type="button">রেজাল্ট দেখুন</button>
+        <button class="primary-button" id="addCourse" type="button">＋ কোর্স যোগ</button>
+      </div>
+    </div>
+    <p class="course-entry-note" id="courseEntryNote">নিজের অনুমোদিত সিলেবাস দেখে কোর্সের নাম, নম্বর ও ক্রেডিট যোগ করো।</p>
+    <div class="course-table-head" aria-hidden="true">
+      <span>Course Name</span><span>Marks</span><span>Credit</span><span>Grade</span><span>Improvement</span>
     </div>
     <div class="course-list" id="courseList"></div>
     <div class="course-summary" id="courseSummary"></div>
@@ -181,6 +189,11 @@
       <button class="secondary-button" id="printButton" type="button">⎙ Print Report</button>
       <input id="importFile" type="file" accept=".json,application/json" hidden>
     </div>
+  </section>
+
+  <section class="panel saved-results-panel" id="savedResultsPanel" hidden>
+    <div class="panel-heading"><div><span class="eyebrow">ARCHIVE</span><h2 id="savedResultsTitle">সংরক্ষিত ফলাফল</h2><p class="muted" id="savedResultsHint">এই ডিভাইসে সেভ করা GPA ও CGPA।</p></div></div>
+    <div id="savedResultList" class="saved-result-list"></div>
   </section>
 
   <section class="panel" id="analysis">
@@ -246,9 +259,54 @@
     <button type="button" data-destination="profileTitle">♙ <span id="drawerProfile">শিক্ষার্থী প্রোফাইল</span></button>
     <button type="button" id="drawerBackup">⇅ <span id="drawerBackupText">Backup ও Export</span></button>
     <button type="button" id="drawerPrint">⎙ <span id="drawerPrintText">রিপোর্ট প্রিন্ট</span></button>
+    <button type="button" id="drawerSavedResults">▣ <span id="drawerSavedText">সংরক্ষিত ফলাফল</span></button>
   </div>
   <div class="drawer-footer" id="drawerFooter">ব্যক্তিগত তথ্য শুধু এই ডিভাইসে থাকে</div>
 </aside>
+<div class="modal-shell" id="syllabusModal" hidden>
+  <button class="modal-dim" type="button" data-close-syllabus aria-label="Close syllabus selection"></button>
+  <section class="modal-card syllabus-card" role="dialog" aria-modal="true" aria-labelledby="syllabusModalTitle">
+    <div class="modal-heading">
+      <span class="modal-eyebrow" id="syllabusModalEyebrow">NU HONOURS</span>
+      <h2 id="syllabusModalTitle">সিলেবাস নির্বাচন করো</h2>
+      <p id="syllabusModalHint">তোমার সেশনের সঙ্গে মিলিয়ে সিলেবাস বেছে নাও।</p>
+    </div>
+    <div class="syllabus-options">
+      <button class="syllabus-option old" id="oldSyllabusBtn" type="button">
+        <strong id="oldSyllabusText">পুরাতন সিলেবাস</strong>
+        <small id="oldSyllabusSub">আগের সেশন</small>
+      </button>
+      <button class="syllabus-option new" id="newSyllabusBtn" type="button">
+        <strong id="newSyllabusText">নতুন সিলেবাস</strong>
+        <small id="newSyllabusSub">২০২৪–২০২৫ সেশন হতে</small>
+      </button>
+    </div>
+    <p class="modal-note" id="syllabusModalNote">সিলেবাস নির্বাচনটি রিপোর্টে সংরক্ষিত হবে। কোর্সের নাম ও ক্রেডিট নিজের কলেজের অনুমোদিত সিলেবাস থেকে যোগ করবে।</p>
+    <button class="modal-cancel" id="cancelSyllabusBtn" type="button">বাতিল</button>
+  </section>
+</div>
+
+<div class="modal-shell" id="resultModal" hidden>
+  <button class="modal-dim" type="button" data-close-result aria-label="Close result"></button>
+  <section class="modal-card result-modal-card" role="dialog" aria-modal="true" aria-labelledby="resultModalTitle">
+    <div class="result-modal-frame">
+      <div class="result-modal-inner">
+        <span class="result-eyebrow" id="resultModalEyebrow">NU CGPA RESULT</span>
+        <h2 id="resultModalTitle">তোমার ফলাফল</h2>
+        <strong class="result-big-number" id="resultValue">—</strong>
+        <span class="result-class-badge" id="resultClassBadge">1st Class</span>
+        <p class="result-meta" id="resultMeta"></p>
+      </div>
+    </div>
+    <p class="result-disclaimer" id="resultDisclaimer">এটি আনুমানিক হিসাব। চূড়ান্ত ফলাফল তোমার অফিসিয়াল গ্রেডশিট অনুযায়ী হবে।</p>
+    <div class="result-button-row">
+      <button class="result-action share" id="resultShareBtn" type="button">↗ Share</button>
+      <button class="result-action save" id="resultSaveBtn" type="button">▣ Save</button>
+    </div>
+    <button class="result-ok-button" id="resultCloseBtn" type="button">OK</button>
+  </section>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="./calc-core.js"></script>
 <script src="./app.js"></script>

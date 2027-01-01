@@ -12,6 +12,9 @@ A free, responsive and installable GPA/CGPA planner for students of Bangladesh's
 ## Features
 
 - Four-year dashboard with year-wise GPA and credit summaries.
+- Old/new syllabus selection, including the new syllabus session label (from 2024–2025).
+- Course marks entry with automatic marks-to-grade conversion.
+- Shareable and locally saved year GPA / Honours Final CGPA result cards.
 - Add, edit, duplicate and remove courses.
 - Improvement tracking, previous-grade retention and the app's F-to-A- improvement cap rule.
 - CGPA calculation with earlier results and their reported credits.

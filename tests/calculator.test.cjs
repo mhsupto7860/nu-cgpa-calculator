@@ -191,3 +191,60 @@ test('mobile subject picker uses flat native options, not dynamic optgroups', ()
   assert.match(render, /select\.options\.length<=1/);
   assert.match(css, /#homeSubject\{[^}]*pointer-events:auto/);
 });
+
+
+test('GPA classification matches the reference result class bands', () => {
+  assert.equal(calc.classifyGpa(3.13).key, 'first');
+  assert.equal(calc.classifyGpa(3.00).key, 'first');
+  assert.equal(calc.classifyGpa(2.99).key, 'second');
+  assert.equal(calc.classifyGpa(2.25).key, 'second');
+  assert.equal(calc.classifyGpa(2.24).key, 'third');
+  assert.equal(calc.classifyGpa(2.00).key, 'third');
+  assert.equal(calc.classifyGpa(1.99).key, 'below');
+  assert.equal(calc.classifyGpa(4.01), null);
+});
+
+test('course mark conversion is used in the course editor and marks survive backup cleaning', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+  assert.match(app, /marks:String\(c&&c\.marks!==undefined\?c\.marks:''\)/);
+  assert.match(app, /CORE\.gradeFromMark\(marks\.value\)/);
+  assert.match(app, /course\.grade=converted\.grade/);
+});
+
+test('syllabus selection and result dialogs are available before the app starts', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+  assert.match(html, /id="syllabusModal"/);
+  assert.match(html, /id="oldSyllabusBtn"/);
+  assert.match(html, /id="newSyllabusBtn"/);
+  assert.match(html, /id="resultModal"/);
+  assert.match(html, /id="resultShareBtn"/);
+  assert.match(html, /id="resultSaveBtn"/);
+  assert.match(app, /function chooseSyllabus\(kind\)/);
+  assert.match(app, /function openResultModal\(\)/);
+  assert.match(app, /function saveCurrentResult\(\)/);
+});
+
+test('saved results and syllabus selection are persisted and imported', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+  assert.match(app, /state\.savedResults=Array\.isArray\(saved\.savedResults\)/);
+  assert.match(app, /state\.syllabus=saved\.syllabus==='old'\?'old':'new'/);
+  assert.match(app, /next\.savedResults=Array\.isArray\(data\.savedResults\)/);
+});
+
+test('course entry presents marks, credits and grades in the mobile-friendly layout', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'styles.css'), 'utf8');
+  assert.match(html, /class="course-table-head"/);
+  assert.match(app, /field\('course-marks',t\('courseMarks'\),marks\)/);
+  assert.match(css, /\.course-fields \.course-marks\{grid-column:1\}/);
+});
