@@ -1,6 +1,6 @@
 {
   "name": "nu-cgpa-calculator",
-  "version": "2.3.1",
+  "version": "2.3.2",
   "private": true,
   "description": "Offline-first National University GPA and CGPA planner with syllabus selection and saved result cards",
   "scripts": {
