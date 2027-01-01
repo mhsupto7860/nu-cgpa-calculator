@@ -284,7 +284,9 @@ function closeDrawer(){
 }
 function openWorkspace(target){
  closeDrawer();$('landing').hidden=true;$('workspace').hidden=false;
- var elTarget=$(target||'dashboard');
+ var destination=target||'dashboard';
+ $('savedResultsPanel').hidden=destination!=='savedResultsPanel';
+ var elTarget=$(destination);
  if(elTarget)window.setTimeout(function(){elTarget.scrollIntoView({behavior:'smooth',block:'start'});},40);
 }
 function goHome(){

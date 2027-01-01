@@ -248,3 +248,12 @@ test('course entry presents marks, credits and grades in the mobile-friendly lay
   assert.match(app, /field\('course-marks',t\('courseMarks'\),marks\)/);
   assert.match(css, /\.course-fields \.course-marks\{grid-column:1\}/);
 });
+
+
+test('saved results archive is revealed when opened from the app menu', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+  assert.match(app, /\$\('savedResultsPanel'\)\.hidden=destination!=='savedResultsPanel'/);
+  assert.match(app, /openWorkspace\('savedResultsPanel'\)/);
+});
